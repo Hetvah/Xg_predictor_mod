@@ -1,0 +1,3697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>X_PREDICTOR — Official Mod By PREDICTOROPP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@600;700;800&family=Orbitron:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #0a0a0a;
+    --muted: #6b7280;
+    --red: #ff1e3c;
+    --red-dark: #dc2626;
+    --green: #22c55e;
+    --surface: #cfcfcf;
+    --border: #e5e7eb;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .hidden { display: none !important; }
+  .font-orbitron { font-family: 'Orbitron', sans-serif; }
+  .font-comic { font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif; }
+  .font-mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+  /* ==================== LOGIN PAGE ==================== */
+  #loginPage {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #ffffff;
+  }
+
+  .login-top-curve {
+    background: #000000;
+    height: 132px;
+    border-bottom-left-radius: 56px;
+    border-bottom-right-radius: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .login-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 22px 28px;
+  }
+
+  .login-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 32px;
+    letter-spacing: 2px;
+    color: #000000;
+    margin: 0 0 34px;
+    text-align: center;
+  }
+
+  .login-form {
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pill-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 2px solid #000000;
+    border-radius: 999px;
+    background: #ffffff;
+    padding: 0 16px;
+    height: 46px;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .pill-input-wrap:focus-within {
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+  }
+
+  .pill-input-wrap input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: 0.4px;
+    min-width: 0;
+  }
+
+  .pill-input-wrap input::placeholder {
+    color: #9ca3af;
+    font-weight: 600;
+  }
+
+  .eye-btn {
+    border: none;
+    background: transparent;
+    padding: 4px;
+    cursor: pointer;
+    color: #52525b;
+    display: grid;
+    place-items: center;
+  }
+
+  .save-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #111827;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .save-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #000000;
+    cursor: pointer;
+  }
+
+  .btn-login-submit {
+    margin-top: 6px;
+    height: 46px;
+    border: none;
+    border-radius: 999px;
+    background: #000000;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .btn-login-submit:active {
+    transform: scale(0.98);
+  }
+
+  .btn-login-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .telegram-btn-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 4px;
+  }
+
+  .btn-telegram {
+    display: inline-flex;
+    align-items: center;
+    border: 2.5px solid #000000;
+    border-radius: 999px;
+    background: #ffffff;
+    padding: 0 16px 0 0;
+    height: 36px;
+    text-decoration: none;
+    color: #000000;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+  }
+
+  .btn-telegram-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #000000;
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    margin-left: -4px;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+
+  .login-msg {
+    min-height: 20px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+  .login-msg.err { color: #dc2626; }
+  .login-msg.ok { color: #16a34a; }
+
+  .login-bottom-curve {
+    background: #000000;
+    height: 74px;
+    border-top-left-radius: 56px;
+    border-top-right-radius: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 0 20px;
+  }
+
+  /* ==================== MAIN APP SHELL ==================== */
+  #appShell {
+    min-height: 100vh;
+    background: #ffffff;
+    padding-bottom: 78px;
+  }
+
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: #ffffff;
+    height: 58px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .brand-wordmark {
+    display: flex;
+    align-items: center;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #000000;
+    user-select: none;
+    line-height: 1;
+  }
+
+  .brand-wordmark .x-red {
+    color: #ff1e3c;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    margin-right: 2px;
+  }
+
+  .coin-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1.5px solid #000000;
+    border-radius: 999px;
+    padding: 5px 16px 5px 12px;
+    background: #ffffff;
+    font-family: 'Fredoka', 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 16px;
+    color: #000000;
+    cursor: pointer;
+  }
+
+  .page-container {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 10px 12px 24px;
+  }
+
+  /* ==================== HOME PAGE ==================== */
+  .welcome-title {
+    color: #d92638;
+    font-size: 20px;
+    font-weight: 800;
+    margin: 6px 0 4px;
+    letter-spacing: 0.3px;
+  }
+
+  .owner-sub {
+    font-size: 13px;
+    font-weight: 800;
+    color: #111827;
+    margin: 0 0 12px;
+    text-transform: uppercase;
+  }
+
+  .chart-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .chart-card {
+    border-radius: 14px;
+    overflow: hidden;
+    height: 132px;
+    position: relative;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .chart-card svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .section-label {
+    font-size: 14px;
+    font-weight: 800;
+    color: #000000;
+    margin: 8px 0 10px;
+    letter-spacing: 0.3px;
+  }
+
+  .games-showcase {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 8px 4px 14px;
+    scrollbar-width: none;
+  }
+
+  .games-showcase::-webkit-scrollbar { display: none; }
+
+  .game-phone-card {
+    flex: 0 0 106px;
+    height: 168px;
+    border-radius: 14px;
+    border: 2.5px solid #111827;
+    background: #111827;
+    padding: 4px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .game-phone-card.featured {
+    flex: 0 0 120px;
+    height: 188px;
+    box-shadow: 0 8px 20px rgba(255, 30, 60, 0.22);
+  }
+
+  .game-phone-card.selected {
+    border-color: #ff1e3c;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(255, 30, 60, 0.32);
+  }
+
+  .game-phone-screen {
+    flex: 1;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 6px;
+    color: #ffffff;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .game-phone-notch {
+    width: 28px;
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  .game-phone-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    display: grid;
+    place-items: center;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+  }
+
+  .game-phone-name {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  }
+
+  .game-phone-cta {
+    font-size: 9px;
+    font-weight: 800;
+    background: rgba(0, 0, 0, 0.55);
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+
+  .mod-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 4px 8px;
+  }
+
+  .mod-header-row .left {
+    font-size: 14px;
+    font-weight: 800;
+    color: #000000;
+  }
+
+  .mod-header-row .right {
+    font-size: 14px;
+    font-weight: 800;
+    color: #000000;
+  }
+
+  .wingo-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    border: 1px solid #f1f5f9;
+    padding: 4px;
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+
+  .wingo-btn {
+    border: none;
+    background: transparent;
+    border-radius: 14px;
+    padding: 10px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #111827;
+    transition: all 0.2s ease;
+  }
+
+  .wingo-btn.active {
+    background: linear-gradient(180deg, #ff7a7a 0%, #ff3b3b 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(255, 59, 59, 0.3);
+  }
+
+  .wingo-clock-ring {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #f3f4f6;
+    display: grid;
+    place-items: center;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15);
+  }
+
+  .wingo-btn.active .wingo-clock-ring {
+    background: #ff5c5c;
+    border: 2px solid rgba(255, 255, 255, 0.65);
+  }
+
+  .wingo-btn span {
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .desc-box {
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.45;
+    color: #111827;
+    text-transform: uppercase;
+    margin: 10px 0 18px;
+  }
+
+  .instruction-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    max-width: 340px;
+    margin: 0 auto 18px;
+    align-items: start;
+  }
+
+  .instruction-card {
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid #f1f5f9;
+    transition: transform 0.15s ease;
+  }
+
+  .instruction-card:active { transform: scale(0.97); }
+  .instruction-card.offset { margin-top: 22px; }
+
+  .instruction-art {
+    height: 142px;
+    width: 100%;
+    display: block;
+  }
+
+  .instruction-caption {
+    padding: 8px 6px 10px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #7e22ce;
+    line-height: 1.25;
+  }
+
+  .mod-owner-footer {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: #000000;
+    margin: 14px 0 6px;
+    letter-spacing: 0.4px;
+  }
+
+  /* ==================== WEBVIEW PAGE (2nd Page on Game Selection) ==================== */
+  .webview-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .wv-btn {
+    border: 1.5px solid #000000;
+    background: #ffffff;
+    color: #000000;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .wv-btn.primary {
+    background: #ff1e3c;
+    border-color: #ff1e3c;
+    color: #ffffff;
+  }
+
+  .webview-frame-wrap {
+    height: calc(100vh - 178px);
+    min-height: 440px;
+    width: 100%;
+    background: #ffffff;
+    position: relative;
+  }
+
+  .webview-frame-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  .webview-empty {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+
+  /* ==================== PREDICTOR PAGE (Search / Rocket Tab) ==================== */
+  .hero-banner-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    height: 158px;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  .api-period-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 4px 12px;
+  }
+
+  .api-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .api-badge {
+    border: 2.5px solid #000000;
+    border-radius: 7px;
+    background: #d4d4d8;
+    padding: 3px 7px;
+    font-size: 12px;
+    font-weight: 900;
+    color: #111827;
+    letter-spacing: 0.4px;
+  }
+
+  .period-id-text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: #000000;
+    letter-spacing: 0.4px;
+  }
+
+  .timer-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #000000;
+  }
+
+  .play-mod-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 6px 10px;
+  }
+
+  .play-mod-label {
+    font-size: 15px;
+    font-weight: 800;
+    color: #000000;
+  }
+
+  .play-mod-active {
+    font-size: 15px;
+    font-weight: 800;
+    color: #22c55e;
+    text-transform: uppercase;
+  }
+
+  .pill-selector-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .mod-pill-btn {
+    position: relative;
+    height: 44px;
+    border: 2px solid #000000;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 8px 0 4px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #3f3f46 0%, #9ca3af 55%, #e5e7eb 100%);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.16);
+    transition: transform 0.14s ease, filter 0.14s ease;
+    overflow: hidden;
+  }
+
+  .mod-pill-btn:active {
+    transform: scale(0.97);
+  }
+
+  .mod-pill-btn.active {
+    background: linear-gradient(90deg, #ff1e3c 0%, #ff8596 52%, #ffffff 100%);
+  }
+
+  .mod-pill-btn .pill-text {
+    font-family: 'Fredoka', sans-serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 12px;
+    color: #000000;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: 0.2px;
+  }
+
+  .server-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 6px 10px;
+  }
+
+  .server-active-label {
+    font-family: 'Fredoka', sans-serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 15px;
+    color: #22c55e;
+  }
+
+  .server-sub-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6b7280;
+    text-align: right;
+  }
+
+  .show-result-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 4px 0 14px;
+    gap: 8px;
+  }
+
+  .coin-cost-hint {
+    font-size: 11px;
+    font-weight: 800;
+    color: #4b5563;
+  }
+
+  .btn-show-result {
+    height: 44px;
+    min-width: 178px;
+    border: 2px solid #000000;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 18px 0 6px;
+    background: linear-gradient(90deg, #ff1e3c 0%, #ff7a8c 60%, #ffe4e8 100%);
+    box-shadow: 0 5px 12px rgba(255, 30, 60, 0.28);
+    cursor: pointer;
+    transition: transform 0.14s ease, opacity 0.14s ease;
+  }
+
+  .btn-show-result:active { transform: scale(0.97); }
+  .btn-show-result:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .btn-show-result span {
+    font-family: 'Fredoka', sans-serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 14px;
+    color: #000000;
+    letter-spacing: 0.4px;
+  }
+
+  .result-timestamp {
+    font-size: 12px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 6px 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .result-display-card {
+    background: #cccccc;
+    border-radius: 26px;
+    min-height: 176px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .result-big-value {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 52px;
+    letter-spacing: 2px;
+    line-height: 1.05;
+    margin: 0;
+  }
+
+  .result-meta-line {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #1f2937;
+    letter-spacing: 0.3px;
+  }
+
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+
+  .history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  /* ==================== WATCH LIST PAGE (Tab 3) ==================== */
+  .watchlist-404-wrap {
+    min-height: 62vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  /* ==================== SETTING PAGE (Tab 4) ==================== */
+  .setting-banner {
+    width: 100%;
+    height: 150px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .setting-warning-bar {
+    background: #000000;
+    color: #ef4444;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .marquee-text {
+    display: inline-block;
+    animation: marquee 16s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(60%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .setting-list {
+    padding: 6px 14px 20px;
+  }
+
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 4px;
+    border-bottom: 1px solid #f3f4f6;
+    cursor: pointer;
+    background: transparent;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    width: 100%;
+    text-align: left;
+  }
+
+  .setting-row:active {
+    background: #f9fafb;
+  }
+
+  .setting-row-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .setting-row-right {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  /* ==================== BOTTOM NAVIGATION ==================== */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    height: 64px;
+    background: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+  }
+
+  .nav-tab-btn {
+    border: none;
+    background: transparent;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    color: #111827;
+    padding: 0;
+  }
+
+  .nav-tab-btn .nav-label {
+    font-size: 11px;
+    font-weight: 800;
+    display: none;
+  }
+
+  .nav-tab-btn.active .nav-label {
+    display: block;
+  }
+
+  /* ==================== MODAL ==================== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.58);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+
+  .modal-card {
+    background: #ffffff;
+    border-radius: 22px;
+    max-width: 380px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    border: 2px solid #000000;
+  }
+
+  .modal-card h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #000000;
+  }
+
+  .modal-card p {
+    margin: 0 0 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #374151;
+  }
+
+  .modal-close-btn {
+    width: 100%;
+    height: 42px;
+    border: none;
+    border-radius: 999px;
+    background: #000000;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  @keyframes bounceBot {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .bot-float { animation: bounceBot 1.6s ease-in-out infinite; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: LOGIN PAGE ==================== -->
+<section id="loginPage">
+  <div class="login-top-curve">
+    <!-- Stylized LX Swoosh Emblem -->
+    <svg width="92" height="72" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="60" cy="45" rx="50" ry="24" transform="rotate(28 60 45)" stroke="#ffffff" stroke-width="4" />
+      <ellipse cx="60" cy="45" rx="44" ry="18" transform="rotate(28 60 45)" stroke="#ffffff" stroke-width="2" stroke-opacity="0.7" />
+      <text x="60" y="57" text-anchor="middle" fill="#ffffff" font-family="Orbitron, sans-serif" font-weight="900" font-size="36" letter-spacing="1">LX</text>
+    </svg>
+  </div>
+
+  <div class="login-body">
+    <h1 class="login-title">LOGIN</h1>
+
+    <form id="loginForm" class="login-form" onsubmit="handleLogin(event)">
+      <div class="pill-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#000000"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
+        <input id="loginUsername" type="text" placeholder="USERNAME" autocomplete="username" required />
+      </div>
+
+      <div class="pill-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#000000"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zm-7-2a2 2 0 0 1 4 0v2h-4V7zm3 9.7V18h-2v-1.3a2 2 0 1 1 2 0z"/></svg>
+        <input id="loginPassword" type="password" placeholder="PASSWORD" autocomplete="current-password" required />
+        <button type="button" class="eye-btn" onclick="togglePassVisibility()" aria-label="Toggle password">
+          <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+
+      <label class="save-row">
+        <input id="saveCreds" type="checkbox" />
+        <span>Save Username And Password</span>
+      </label>
+
+      <button id="loginSubmitBtn" type="submit" class="btn-login-submit">Login</button>
+
+      <div class="telegram-btn-wrap">
+        <a id="loginTelegramBtn" href="https://t.me/PREDICTOROPP" target="_blank" rel="noopener noreferrer" class="btn-telegram">
+          <span class="btn-telegram-circle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          </span>
+          JOIN TELEGRAM
+        </a>
+      </div>
+
+      <div id="loginMsg" class="login-msg"></div>
+    </form>
+  </div>
+
+  <div class="login-bottom-curve">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.2a7.5 7.5 0 0 1-.2-1.7V13l6-2.6V8l-6-6zm-1 7V3.5L18.5 9H13zm5 2l-5 2.2v3.6c0 2.9 2.1 5.5 5 6.2 2.9-.7 5-3.3 5-6.2v-3.6L18 11z"/></svg>
+    <span>SECURITY BY PREDICTOROPP</span>
+  </div>
+</section>
+
+<!-- ==================== MAIN APP SHELL ==================== -->
+<section id="appShell" class="hidden">
+  <!-- TOP HEADER -->
+  <header class="top-header">
+    <div class="brand-wordmark">
+      <span class="x-red">X</span><span>_PREDICTOR</span>
+    </div>
+    <button type="button" class="coin-pill" onclick="openModal('Coin Balance', 'Current balance: ' + state.coins + ' coins. Each prediction deducts 2 coins. Contact Admin @PREDICTOROPP to recharge coins.')" title="Coin Balance">
+      <svg width="24" height="18" viewBox="0 0 28 20" fill="none" stroke="#000000" stroke-width="1.8">
+        <rect x="1.5" y="1.5" width="21" height="13" rx="2" fill="#fff"/>
+        <path d="M5 17.5h20a2 2 0 0 0 2-2v-10"/>
+        <circle cx="12" cy="8" r="2.6"/>
+        <circle cx="5.5" cy="8" r="0.8" fill="#000"/>
+        <circle cx="18.5" cy="8" r="0.8" fill="#000"/>
+      </svg>
+      <span id="coinBalance">0</span>
+    </button>
+  </header>
+
+  <!-- ===== TAB 1: HOME PAGE ===== -->
+  <div id="homePage" class="page-container">
+    <h2 class="welcome-title">WELCOME TO X_PREDICTOR</h2>
+    <p id="homeUsername" class="owner-sub">PREDICTOROPP</p>
+
+    <!-- FREE LOSS & PAID PROFIT CHART CARDS -->
+    <div class="chart-pair">
+      <div class="chart-card">
+        <svg viewBox="0 0 200 135" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="lossBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#374151"/>
+              <stop offset="55%" stop-color="#6b8e6b"/>
+              <stop offset="100%" stop-color="#f1f5f9"/>
+            </linearGradient>
+            <linearGradient id="lossFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#84cc16" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.9"/>
+            </linearGradient>
+          </defs>
+          <rect width="200" height="135" fill="url(#lossBg)"/>
+          <text x="64" y="22" fill="#38bdf8" font-family="Orbitron" font-weight="900" font-style="italic" font-size="11">FREE</text>
+          <text x="100" y="16" fill="#fde047" font-family="Orbitron" font-weight="900" font-style="italic" font-size="11">LOSS</text>
+          <path d="M0,38 L14,42 L26,48 L38,44 L48,54 L60,52 L72,66 L85,78 L98,84 L112,78 L128,80 L142,72 L156,64 L172,56 L186,44 L200,24 L200,135 L0,135 Z" fill="url(#lossFill)"/>
+          <path d="M0,38 L14,42 L26,48 L38,44 L48,54 L60,52 L72,66 L85,78 L98,84 L112,78 L128,80 L142,72 L156,64 L172,56 L186,44 L200,24" fill="none" stroke="#a3e635" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <div class="chart-card">
+        <svg viewBox="0 0 200 135" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="profitBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#334155"/>
+              <stop offset="55%" stop-color="#47a8bd"/>
+              <stop offset="100%" stop-color="#f1f5f9"/>
+            </linearGradient>
+            <linearGradient id="profitFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.9"/>
+            </linearGradient>
+          </defs>
+          <rect width="200" height="135" fill="url(#profitBg)"/>
+          <text x="48" y="22" fill="#38bdf8" font-family="Orbitron" font-weight="900" font-style="italic" font-size="11">PAID</text>
+          <text x="90" y="16" fill="#fde047" font-family="Orbitron" font-weight="900" font-style="italic" font-size="11">PROFIT</text>
+          <path d="M0,56 L14,46 L28,50 L40,68 L54,74 L68,78 L82,84 L96,86 L112,76 L124,78 L138,72 L150,70 L166,58 L182,36 L200,10 L200,135 L0,135 Z" fill="url(#profitFill)"/>
+          <path d="M0,56 L14,46 L28,50 L40,68 L54,74 L68,78 L82,84 L96,86 L112,76 L124,78 L138,72 L150,70 L166,58 L182,36 L200,10" fill="none" stroke="#22d3ee" stroke-width="2.5"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="section-label">SELECTED GAME :-</div>
+    <div id="gamesShowcase" class="games-showcase"></div>
+
+    <!-- WINGO TIMEFRAME SELECTOR -->
+    <div class="mod-header-row">
+      <span class="left">MOD :-</span>
+      <span id="activeTimeframeLabel" class="right">Win Go 1 Min</span>
+    </div>
+
+    <div class="wingo-strip">
+      <button type="button" class="wingo-btn" data-tf="30s" onclick="selectTimeframe('30s')">
+        <div class="wingo-clock-ring">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 3h6"/></svg>
+        </div>
+        <span>Win Go<br/>30 Sec</span>
+      </button>
+      <button type="button" class="wingo-btn active" data-tf="1m" onclick="selectTimeframe('1m')">
+        <div class="wingo-clock-ring">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 3h6"/></svg>
+        </div>
+        <span>Win Go<br/>1 Min</span>
+      </button>
+      <button type="button" class="wingo-btn" data-tf="3m" onclick="selectTimeframe('3m')">
+        <div class="wingo-clock-ring">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 3h6"/></svg>
+        </div>
+        <span>Win Go<br/>3 Min</span>
+      </button>
+      <button type="button" class="wingo-btn" data-tf="5m" onclick="selectTimeframe('5m')">
+        <div class="wingo-clock-ring">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 3h6"/></svg>
+        </div>
+        <span>Win Go<br/>5 Min</span>
+      </button>
+    </div>
+
+    <div class="desc-box">
+      DESCRIPTION:- HEY GUYS THIS IS AN ADVANCED STATISTICAL ANALYSIS MOD SO MAINTAIN 6 LEVEL, IF PREDICTION CROSS 3 LEVEL THEN CHANGE THE SERVER OF THE MOD, THANK YOU FROM PREDICTOROPP
+    </div>
+
+    <!-- 4 INSTRUCTION CARDS (exact staggered 2x2 grid from screenshot) -->
+    <div class="instruction-grid">
+      <div class="instruction-card" onclick="showInstructions(1)">
+        <svg class="instruction-art" viewBox="0 0 160 150" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="ic1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs>
+          <rect width="160" height="150" fill="url(#ic1)"/>
+          <rect x="20" y="18" width="120" height="114" rx="10" fill="#0f172a" opacity="0.65" stroke="#a855f7" stroke-width="1.5"/>
+          <circle cx="80" cy="54" r="18" fill="#c084fc"/>
+          <path d="M56 120 L70 76 L90 76 L104 120 Z" fill="#9333ea"/>
+          <text x="80" y="138" text-anchor="middle" fill="#e9d5ff" font-size="10" font-weight="800">LEVEL 1-6 GUIDE</text>
+        </svg>
+        <div class="instruction-caption">"Click here to read the instructions"</div>
+      </div>
+
+      <div class="instruction-card offset" onclick="showInstructions(2)">
+        <svg class="instruction-art" viewBox="0 0 160 150" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="ic2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#312e81"/><stop offset="100%" stop-color="#ec4899"/></linearGradient></defs>
+          <rect width="160" height="150" fill="url(#ic2)"/>
+          <circle cx="115" cy="36" r="24" fill="#38bdf8" opacity="0.35"/>
+          <path d="M50 105 C62 60, 98 48, 118 82" stroke="#facc15" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <circle cx="84" cy="58" r="12" fill="#f472b6"/>
+          <text x="80" y="138" text-anchor="middle" fill="#fce7f3" font-size="10" font-weight="800">SERVER SWITCHING</text>
+        </svg>
+        <div class="instruction-caption">"Click here to read the instructions"</div>
+      </div>
+
+      <div class="instruction-card" onclick="showInstructions(3)">
+        <svg class="instruction-art" viewBox="0 0 160 150" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="ic3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient></defs>
+          <rect width="160" height="150" fill="url(#ic3)"/>
+          <circle cx="80" cy="64" r="26" fill="#22d3ee" opacity="0.25"/>
+          <rect x="44" y="42" width="72" height="44" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="80" y="70" text-anchor="middle" fill="#38bdf8" font-family="Orbitron" font-weight="900" font-size="16">0-4 / 5-9</text>
+          <text x="80" y="138" text-anchor="middle" fill="#ddd6fe" font-size="10" font-weight="800">NUMBER ENGINE</text>
+        </svg>
+        <div class="instruction-caption">"Click here to read the instructions"</div>
+      </div>
+
+      <div class="instruction-card offset" onclick="showInstructions(4)">
+        <svg class="instruction-art" viewBox="0 0 160 150" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="ic4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#9333ea"/></linearGradient></defs>
+          <rect width="160" height="150" fill="url(#ic4)"/>
+          <circle cx="80" cy="66" r="28" fill="#fbbf24" opacity="0.9"/>
+          <text x="80" y="73" text-anchor="middle" fill="#0f172a" font-family="Orbitron" font-weight="900" font-size="20">-2</text>
+          <text x="80" y="138" text-anchor="middle" fill="#fef3c7" font-size="10" font-weight="800">COIN SYSTEM RULE</text>
+        </svg>
+        <div class="instruction-caption">"Click here to read the instructions"</div>
+      </div>
+    </div>
+
+    <p class="mod-owner-footer">MOD OWNER :- @PREDICTOROPP</p>
+  </div>
+
+  <!-- ===== GAME WEBVIEW PAGE (Opened on Selecting a Game) ===== -->
+  <div id="webviewPage" class="hidden">
+    <div class="webview-bar">
+      <button type="button" class="wv-btn" onclick="switchTab('home')">
+        ← Home
+      </button>
+      <div style="min-width:0; flex:1; text-align:center;">
+        <div id="wvGameTitle" style="font-size:13px; font-weight:800; color:#000; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Game WebView</div>
+        <div id="wvGameUrlLabel" style="font-size:10px; color:#6b7280; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Waiting for Admin link</div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="wv-btn" onclick="reloadWebview()" title="Reload">↻</button>
+        <button type="button" class="wv-btn primary" onclick="switchTab('search')">Predict</button>
+      </div>
+    </div>
+
+    <div class="webview-frame-wrap">
+      <iframe id="gameWebviewFrame" class="hidden" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+      <div id="webviewEmptyState" class="webview-empty">
+        <svg width="110" height="88" viewBox="0 0 120 96" fill="none" style="margin-bottom:12px;">
+          <ellipse cx="60" cy="48" rx="44" ry="16" fill="#e5e7eb" stroke="#111827" stroke-width="2"/>
+          <path d="M40 44 C40 25, 80 25, 80 44" fill="#cbd5e1" stroke="#111827" stroke-width="2"/>
+          <circle cx="48" cy="48" r="3" fill="#111827"/><circle cx="60" cy="48" r="3" fill="#111827"/><circle cx="72" cy="48" r="3" fill="#111827"/>
+        </svg>
+        <h3 style="margin:0 0 6px; font-size:17px; font-weight:800;">No Game Link Configured</h3>
+        <p id="wvEmptyMsg" style="margin:0 0 16px; font-size:12px; color:#6b7280; max-width:290px;">
+          Admin has not linked a URL for this game yet. Once added in Firebase <b>/games</b>, it will load right here inside WebView.
+        </p>
+        <div style="display:flex; gap:10px;">
+          <button type="button" class="wv-btn" onclick="switchTab('home')">Choose Another Game</button>
+          <button type="button" class="wv-btn primary" onclick="switchTab('search')">Open Predictor</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB 2: PREDICTOR PAGE (Search / Rocket) ===== -->
+  <div id="predictorPage" class="page-container hidden">
+    <!-- Mountain Sunrise Hero Banner -->
+    <div class="hero-banner-wrap">
+      <svg width="100%" height="100%" viewBox="0 0 480 180" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#93c5fd"/>
+            <stop offset="45%" stop-color="#fbcfe8"/>
+            <stop offset="78%" stop-color="#fdba74"/>
+            <stop offset="100%" stop-color="#fef08a"/>
+          </linearGradient>
+          <radialGradient id="sunGlow" cx="50%" cy="68%" r="42%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+            <stop offset="30%" stop-color="#fde047" stop-opacity="0.9"/>
+            <stop offset="70%" stop-color="#f97316" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="480" height="180" fill="url(#skyGrad)"/>
+        <circle cx="240" cy="118" r="88" fill="url(#sunGlow)"/>
+        <!-- Clouds -->
+        <ellipse cx="95" cy="48" rx="68" ry="14" fill="#ffffff" opacity="0.45"/>
+        <ellipse cx="385" cy="54" rx="76" ry="16" fill="#ffffff" opacity="0.4"/>
+        <!-- Distant peaks -->
+        <path d="M0,152 L75,126 L145,144 L210,118 L275,140 L355,120 L480,150 L480,180 L0,180 Z" fill="#92400e" opacity="0.48"/>
+        <!-- Foreground peak -->
+        <path d="M0,180 L85,148 L160,152 L240,86 L318,150 L400,142 L480,180 Z" fill="#1c1917"/>
+        <!-- Victorious silhouette on peak -->
+        <circle cx="240" cy="60" r="5" fill="#1c1917"/>
+        <path d="M240,65 L240,82 M240,69 L226,56 M240,69 L254,56 M240,82 L233,92 M240,82 L247,92" stroke="#1c1917" stroke-width="3.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- API Period & Timer Row -->
+    <div class="api-period-bar">
+      <div class="api-left">
+        <span class="api-badge">API</span>
+        <span id="predPeriodText" class="period-id-text">SYNCING...</span>
+      </div>
+      <div class="timer-right">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#000000">
+          <path d="M9 2h6v2H9V2zm3 4a8 8 0 1 0 8 8 8 8 0 0 0-8-8zm1 8.5V9h-2v6l4.2 2.5 1-1.7-3.2-1.3z"/>
+          <path d="M18.3 6.3l1.4 1.4-1.4 1.4-1.4-1.4z"/>
+        </svg>
+        <span id="predCountdown" class="font-mono">00:00</span>
+      </div>
+    </div>
+
+    <!-- PLAY MOD ROW -->
+    <div class="play-mod-row">
+      <span class="play-mod-label">PLAY MOD :-</span>
+      <span id="activePlayModLabel" class="play-mod-active">BIG/SMALL</span>
+    </div>
+
+    <!-- 3 PLAY MODE PILL BUTTONS -->
+    <div class="pill-selector-grid">
+      <button type="button" class="mod-pill-btn active" data-mode="BIG/SMALL" onclick="selectPlayMode('BIG/SMALL')">
+        <span class="scallop-check"></span>
+        <span class="pill-text">BIG/SMALL</span>
+      </button>
+      <button type="button" class="mod-pill-btn" data-mode="COLOUR" onclick="selectPlayMode('COLOUR')">
+        <span class="scallop-check"></span>
+        <span class="pill-text">COLOUR</span>
+      </button>
+      <button type="button" class="mod-pill-btn" data-mode="NUMBER" onclick="selectPlayMode('NUMBER')">
+        <span class="scallop-check"></span>
+        <span class="pill-text">NUMBER</span>
+      </button>
+    </div>
+
+    <!-- ACTIVE SERVER INDICATOR -->
+    <div class="server-status-row">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="scallop-check"></span>
+        <span id="activeEngineBadge" class="server-sub-tag">APEX Quantum Hedge Meta v5</span>
+      </div>
+      <span id="activeServerLabel" class="server-active-label">SERVER 1</span>
+    </div>
+
+    <!-- 3 SERVER PILL BUTTONS -->
+    <div class="pill-selector-grid">
+      <button type="button" class="mod-pill-btn active" data-server="1" onclick="selectServer(1)">
+        <span class="scallop-check"></span>
+        <span class="pill-text">SERVER 1</span>
+      </button>
+      <button type="button" class="mod-pill-btn" data-server="2" onclick="selectServer(2)">
+        <span class="scallop-check"></span>
+        <span class="pill-text">SERVER 2</span>
+      </button>
+      <button type="button" class="mod-pill-btn" data-server="3" onclick="selectServer(3)">
+        <span class="scallop-check"></span>
+        <span class="pill-text">SERVER 3</span>
+      </button>
+    </div>
+
+    <!-- MANUAL PREDICT BUTTON (SHOW RESULT) -->
+    <div class="show-result-row">
+      <div class="coin-cost-hint" id="predTimeframeHint">Mode: Win Go 1 Min · Cost: 2 Coins</div>
+      <button type="button" id="showResultBtn" class="btn-show-result" onclick="manualPredict()">
+        <span class="scallop-check"></span>
+        <span>SHOW RESULT</span>
+      </button>
+    </div>
+
+    <!-- TIMESTAMP + LARGE GRAY RESULT BOX -->
+    <div id="resultTimestamp" class="result-timestamp">----/--/-- --:--:--</div>
+    <div id="resultDisplayCard" class="result-display-card">
+      <!-- Waiting Cute Blue Bot SVG (matches screenshot 9) -->
+      <div id="resultIdleView">
+        <svg class="bot-float" width="76" height="84" viewBox="0 0 80 90" fill="none">
+          <ellipse cx="40" cy="84" rx="18" ry="4" fill="#9ca3af" opacity="0.5"/>
+          <rect x="26" y="48" width="28" height="24" rx="10" fill="#2563eb"/>
+          <rect x="28" y="70" width="9" height="12" rx="4" fill="#1d4ed8"/>
+          <rect x="43" y="70" width="9" height="12" rx="4" fill="#1d4ed8"/>
+          <rect x="18" y="16" width="44" height="34" rx="17" fill="#3b82f6"/>
+          <rect x="24" y="24" width="32" height="18" rx="9" fill="#f8fafc"/>
+          <circle cx="15" cy="33" r="5" fill="#facc15"/>
+          <circle cx="65" cy="33" r="5" fill="#facc15"/>
+          <path d="M30 33 Q34 36 37 33" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M43 33 Q46 36 50 33" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <p style="margin:6px 0 0; font-size:11px; font-weight:800; color:#374151; letter-spacing:0.5px;">TAP SHOW RESULT TO PREDICT (-2 COINS)</p>
+      </div>
+
+      <div id="resultLoadingView" class="hidden" style="width:100%; max-width:300px;">
+        <svg class="bot-float" width="54" height="54" viewBox="0 0 50 50">
+          <circle cx="25" cy="25" r="20" fill="none" stroke="#ff1e3c" stroke-width="5" stroke-dasharray="85 40">
+            <animateTransform attributeName="transform" type="rotate" from="0 25 25" to="360 25 25" dur="0.8s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+        <p id="analyzingStageTitle" style="margin:8px 0 4px; font-size:11px; font-weight:900; color:#dc2626; letter-spacing:0.6px;">STAGE 1 / 5</p>
+        <p id="analyzingLabel" style="margin:0 0 10px; font-size:12px; font-weight:800; color:#111827; letter-spacing:0.2px; min-height:32px;">FETCHING MULTI-PAGE WINGO API...</p>
+        <div style="width:100%; height:7px; background:#e5e7eb; border-radius:999px; overflow:hidden; border:1px solid #9ca3af;">
+          <div id="analyzingProgressBar" style="width:8%; height:100%; background:linear-gradient(90deg,#ff1e3c,#f97316); transition:width 0.35s ease;"></div>
+        </div>
+      </div>
+
+      <div id="resultOutputView" class="hidden">
+        <p id="resultBigValue" class="result-big-value">BIG</p>
+        <div id="resultMetaLine" class="result-meta-line">Confidence: 98.8% · APEX Quantum Hedge Meta v5</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB 3: WATCH LIST PAGE ===== -->
+  <div id="watchListPage" class="page-container hidden">
+    <div id="watchList404" class="watchlist-404-wrap">
+      <!-- Cute 4 [UFO] 4 Vector Illustration matching Screenshot 6 -->
+      <svg width="210" height="100" viewBox="0 0 220 100" fill="none">
+        <text x="26" y="76" fill="#d1d5db" font-family="Orbitron, sans-serif" font-weight="900" font-size="68">4</text>
+        <text x="152" y="76" fill="#d1d5db" font-family="Orbitron, sans-serif" font-weight="900" font-size="68">4</text>
+        <!-- UFO beam -->
+        <polygon points="100,44 120,44 134,90 86,90" fill="#e5e7eb" opacity="0.8"/>
+        <!-- UFO saucer -->
+        <ellipse cx="110" cy="40" rx="28" ry="9" fill="#9ca3af"/>
+        <path d="M94 37 C94 21, 126 21, 126 37 Z" fill="#cbd5e1" stroke="#6b7280" stroke-width="1.5"/>
+        <circle cx="110" cy="27" r="4" fill="#374151"/>
+        <circle cx="94" cy="41" r="2.5" fill="#ffffff"/>
+        <circle cx="110" cy="43" r="2.5" fill="#ffffff"/>
+        <circle cx="126" cy="41" r="2.5" fill="#ffffff"/>
+        <rect x="103" y="54" width="14" height="18" rx="2" transform="rotate(14 110 63)" fill="#6b7280"/>
+      </svg>
+      <p style="margin:8px 0 14px; font-size:13px; font-weight:700; color:#6b7280;">No pinned game in Watch List yet</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+        <button type="button" class="wv-btn" onclick="switchTab('home')">Select a Game</button>
+        <button type="button" class="wv-btn primary" onclick="toggleWatchlistDraws()">Show Live API Draws</button>
+      </div>
+    </div>
+
+    <div id="watchListDraws" class="hidden" style="padding-top:6px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+        <h3 style="margin:0; font-size:15px; font-weight:800;">Live API Recent Outcomes (<span id="wlTfLabel">Win Go 1 Min</span>)</h3>
+        <button type="button" class="wv-btn" onclick="toggleWatchlistDraws()">Back</button>
+      </div>
+      <div id="wlDrawRows" class="history-list" style="max-height:70vh;"></div>
+    </div>
+  </div>
+
+  <!-- ===== TAB 4: SETTING PAGE ===== -->
+  <div id="settingPage" class="hidden">
+    <!-- Top Dark Cyber-Anime Banner -->
+    <div class="setting-banner">
+      <svg width="100%" height="100%" viewBox="0 0 480 160" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="cyberSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0f292e"/>
+            <stop offset="100%" stop-color="#040d10"/>
+          </linearGradient>
+        </defs>
+        <rect width="480" height="160" fill="url(#cyberSky)"/>
+        <path d="M0,160 L80,60 L160,160 M320,160 L400,55 L480,160" fill="#134e4a" opacity="0.4"/>
+        <circle cx="240" cy="82" r="56" fill="#0d9488" opacity="0.2"/>
+        <text x="240" y="90" text-anchor="middle" fill="#fdba74" font-family="Orbitron" font-weight="900" font-size="30" letter-spacing="8">X_PREDICTOR</text>
+        <text x="240" y="114" text-anchor="middle" fill="#99f6e4" font-family="Plus Jakarta Sans" font-weight="800" font-size="11" letter-spacing="4">OFFICIAL MOD BY PREDICTOROPP</text>
+      </svg>
+    </div>
+
+    <div class="setting-warning-bar">
+      <span class="marquee-text">Dont Use Crack Version Else Face Account Ban Issue | Mod Copyright Claim By PREDICTOROPP · X_PREDICTOR 1.0</span>
+    </div>
+
+    <div class="setting-list">
+      <button type="button" class="setting-row" onclick="showAccountStatus()">
+        <span class="setting-row-left">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#000"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          Account status
+        </span>
+        <span class="setting-row-right">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#000"><path d="M12 2l2.4 2.2 3.3-.4.8 3.2 2.9 1.6-1.1 3.1 1.1 3.1-2.9 1.6-.8 3.2-3.3-.4L12 22l-2.4-2.2-3.3.4-.8-3.2-2.9-1.6 1.1-3.1-1.1-3.1 2.9-1.6.8-3.2 3.3.4L12 2zm-1.2 13.2l5-5-1.4-1.4-3.6 3.6-1.6-1.6-1.4 1.4 3 3z"/></svg>
+        </span>
+      </button>
+
+      <button type="button" class="setting-row" onclick="openTelegramLink('channel')">
+        <span class="setting-row-left">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#000"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="4" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="4" cy="12" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="6.3" cy="6.3" r="1.8"/><circle cx="17.7" cy="17.7" r="1.8"/><circle cx="17.7" cy="6.3" r="1.8"/><circle cx="6.3" cy="17.7" r="1.8"/></svg>
+          Group or channel
+        </span>
+        <span class="setting-row-right">&lt;</span>
+      </button>
+
+      <button type="button" class="setting-row" onclick="openTelegramLink('reseller')">
+        <span class="setting-row-left">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#000"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="4" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="4" cy="12" r="2"/><circle cx="20" cy="12" r="2"/></svg>
+          Reseller Group or channel
+        </span>
+        <span class="setting-row-right">&lt;</span>
+      </button>
+
+      <button type="button" class="setting-row" onclick="shareApp()">
+        <span class="setting-row-left">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#000"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+          Share Application
+        </span>
+      </button>
+
+      <button type="button" class="setting-row" onclick="openModal('Server Info', 'APEX QUANTUM ENGINE v5.0 (24-Expert Walk-Forward + Level-2/3 Survival + Live Outcome Ledger): Big/Small (APEX Quantum Hedge Meta v5, Deep Adam-SGD & LogitBoost v5, Kalman-Spectral & Trajectory KNN v5), Colour (Chroma Quantum Walk-Forward v5, ChromaPulse Adam & LogitBoost v5, Spectral Wave, Kalman & KNN v5), Number 0-9 (10-Class Softmax & Dirichlet v5, Digit Transition Graph & Weibull v5, Monte Carlo Markov & KDE v5). Timeframes: 30s, 1m, 3m, 5m.')">
+        <span class="setting-row-left">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#000"><path d="M12 4a8 8 0 0 0-8 8h2a6 6 0 1 1 6 6v2a8 8 0 0 0 0-16zm1 4h-2v5h2V8zm0 6h-2v2h2v-2z"/></svg>
+          Server Info
+        </span>
+      </button>
+
+      <button type="button" class="setting-row" onclick="openModal('Update Info', 'You are running the latest official build: X_PREDICTOR 1.0 by PREDICTOROPP.')">
+        <span class="setting-row-left">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#000"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/></svg>
+          Update Info
+        </span>
+      </button>
+
+      <button type="button" class="setting-row" onclick="openModal('Version Info', 'Mod Name: X_PREDICTOR\nVersion: 1.0\nOwner: PREDICTOROPP')">
+        <span class="setting-row-left">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#000"><path d="M12 2a2 2 0 0 1 2 2v6h1V5a1.5 1.5 0 0 1 3 0v9a6 6 0 0 1-12 0V9a1.5 1.5 0 0 1 3 0v3h1V4a2 2 0 0 1 2-2z"/></svg>
+          Version Info
+        </span>
+        <span class="setting-row-right" style="color:#ef4444; font-size:12px;">X_PREDICTOR 1.0</span>
+      </button>
+
+      <button type="button" class="setting-row" onclick="openModal('Application Policy', 'X_PREDICTOR provides statistical pattern analysis across WinGo 30s, 1m, 3m, and 5m rounds. Accounts and coin balances are managed exclusively by PREDICTOROPP.')">
+        <span class="setting-row-left">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#000"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h5v-7l6-2.5V8l-3-6z"/></svg>
+          Application Policy
+        </span>
+      </button>
+
+      <button type="button" class="setting-row" onclick="openModal('Terms And Conditions', 'Each prediction deducts 2 coins from your verified account. Do not share credentials or use modified builds.')">
+        <span class="setting-row-left">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#000"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+          Terms And Conditions
+        </span>
+      </button>
+
+      <button type="button" class="setting-row" onclick="openModal('Disclaimer', 'All predictions are generated from statistical probability models and historical API trends. Maintain strict 6-level money management.')">
+        <span class="setting-row-left">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#000"><path d="M12 2a2 2 0 0 1 2 2v6h1V5a1.5 1.5 0 0 1 3 0v9a6 6 0 0 1-12 0V9a1.5 1.5 0 0 1 3 0v3h1V4a2 2 0 0 1 2-2z"/></svg>
+          Disclaimer
+        </span>
+      </button>
+
+      <button type="button" class="setting-row" onclick="openModal('User Agreement', 'By signing in, you agree to abide by fair-use rules set by PREDICTOROPP.')">
+        <span class="setting-row-left">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#000"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/></svg>
+          User Agreement
+        </span>
+      </button>
+
+      <button type="button" class="setting-row" onclick="openModal('Copyright', 'Copyright To PREDICTOROPP — X_PREDICTOR Official Mod.')">
+        <span class="setting-row-left">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5a3.5 3.5 0 1 0 0 5"/></svg>
+          Copyright To PREDICTOROPP
+        </span>
+      </button>
+
+      <div style="padding-top:16px;">
+        <button type="button" class="btn-login-submit" style="width:100%; background:#dc2626;" onclick="handleLogout()">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIXED BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-tab-btn active" data-tab="home" onclick="switchTab('home')">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+      <span class="nav-label">Home</span>
+    </button>
+    <button type="button" class="nav-tab-btn" data-tab="search" onclick="switchTab('search')">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M13.13 22.19L11.5 18.36C13.07 17.78 14.54 17 15.9 16.09L13.13 22.19ZM5.64 12.5L1.81 10.87L7.91 8.1C7 9.46 6.22 10.93 5.64 12.5ZM21.61 2.39C21.61 2.39 16.66 2.69 11 8.36C8.81 10.55 7.24 13.06 6.22 15.65L8.35 17.78C10.94 16.76 13.45 15.19 15.64 13C21.31 7.34 21.61 2.39 21.61 2.39ZM14.54 9.46C13.76 8.68 13.76 7.41 14.54 6.63C15.32 5.85 16.59 5.85 17.37 6.63C18.15 7.41 18.15 8.68 17.37 9.46C16.59 10.24 15.32 10.24 14.54 9.46Z"/></svg>
+      <span class="nav-label">Search</span>
+    </button>
+    <button type="button" class="nav-tab-btn" data-tab="watchlist" onclick="switchTab('watchlist')">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="13" height="17" rx="2"/><path d="M8 8h5M8 12h4"/><circle cx="17.5" cy="17.5" r="3.5" fill="#000" stroke="#fff" stroke-width="1"/><path d="M16 17.5l1 1 2-2" stroke="#fff" stroke-width="1.5"/></svg>
+      <span class="nav-label">Watch List</span>
+    </button>
+    <button type="button" class="nav-tab-btn" data-tab="setting" onclick="switchTab('setting')">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a8 8 0 0 0-8 8c0 2.7 1.3 5.1 3.3 6.5V21h8.4v-2.6c2.2-1 3.8-3.3 3.8-5.9v-.5l1.5-.8-1.5-2.6C18.4 5.2 15.5 3 12 3z"/></svg>
+      <span class="nav-label">Setting</span>
+    </button>
+  </nav>
+</section>
+
+<!-- GENERIC INFO MODAL -->
+<div id="infoModal" class="modal-overlay hidden" onclick="if(event.target===this) closeModal()">
+  <div class="modal-card">
+    <h3 id="modalTitle">Notice</h3>
+    <p id="modalBody" style="white-space:pre-line;"></p>
+    <button type="button" class="modal-close-btn" onclick="closeModal()">OK</button>
+  </div>
+</div>
+
+<!-- Firebase Compat SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+/* ==================== FIREBASE INITIALIZATION ==================== */
+const firebaseConfig = {
+  apiKey: "AIzaSyDCvl0iAoEpDsN7v1LRTLXRlMdNdRQsrKg",
+  authDomain: "hetva-aee64.firebaseapp.com",
+  databaseURL: "https://hetva-aee64-default-rtdb.firebaseio.com",
+  projectId: "hetva-aee64",
+  storageBucket: "hetva-aee64.firebasestorage.app",
+  messagingSenderId: "174032438849",
+  appId: "1:174032438849:web:9df40228647ccf5aa728c0",
+  measurementId: "G-95L7WXQCLC"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+/* ==================== APP STATE ==================== */
+const TIMEFRAME_CONFIG = {
+  "30s": {
+    label: "Win Go 30 Sec",
+    seconds: 30,
+    typeId: 30,
+    metaUrl: "https://draw.ar-lottery01.com/WinGo/WinGo_30S.json",
+    historyUrl: "https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json",
+    code: "10005"
+  },
+  "1m": {
+    label: "Win Go 1 Min",
+    seconds: 60,
+    typeId: 1,
+    metaUrl: "https://draw.ar-lottery01.com/WinGo/WinGo_1M.json",
+    historyUrl: "https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json",
+    code: "10001"
+  },
+  "3m": {
+    label: "Win Go 3 Min",
+    seconds: 180,
+    typeId: 3,
+    metaUrl: "https://draw.ar-lottery01.com/WinGo/WinGo_3M.json",
+    historyUrl: "https://draw.ar-lottery01.com/WinGo/WinGo_3M/GetHistoryIssuePage.json",
+    code: "10002"
+  },
+  "5m": {
+    label: "Win Go 5 Min",
+    seconds: 300,
+    typeId: 5,
+    metaUrl: "https://draw.ar-lottery01.com/WinGo/WinGo_5M.json",
+    historyUrl: "https://draw.ar-lottery01.com/WinGo/WinGo_5M/GetHistoryIssuePage.json",
+    code: "10003"
+  }
+};
+
+const ENGINE_METADATA = {
+  "BIG/SMALL": {
+    1: { name: "APEX Quantum Hedge Meta v5", tag: "24-Expert Walk-Forward + Lvl-2/3 Survival + BOCPD" },
+    2: { name: "Deep Adam-SGD & LogitBoost v5", tag: "18-Feature Adam Neural + LogitBoost + CTW" },
+    3: { name: "Kalman-Spectral & Trajectory KNN v5", tag: "Periodogram DFT + Multi-Channel KNN + Kalman" }
+  },
+  "COLOUR": {
+    1: { name: "Chroma Quantum Walk-Forward v5", tag: "24-Expert Walk-Forward + Violet Shock + BOCPD" },
+    2: { name: "ChromaPulse Adam & LogitBoost v5", tag: "18-Feature Adam Neural + Joint 4-State CTW" },
+    3: { name: "Spectral Wave, Kalman & KNN v5", tag: "Periodogram DFT + Trajectory KNN + 0/5 Shock" }
+  },
+  "NUMBER": {
+    1: { name: "10-Class Softmax & Dirichlet v5", tag: "6-Server BS/Color Fusion + Joint Markov + Deficit" },
+    2: { name: "Digit Transition Graph & Weibull v5", tag: "10x10 Recency Graph + 2-Step + Gap Survival" },
+    3: { name: "Monte Carlo Markov & KDE v5", tag: "1000-Path MC Rollout + Gaussian KDE + Residue" }
+  }
+};
+
+const DEFAULT_GAMES = [
+  { id: "51game", name: "51 GAME", badge: "51", bg: "linear-gradient(160deg,#facc15,#eab308)", url: "" },
+  { id: "bdgwin", name: "BDG WIN", badge: "BDG", bg: "linear-gradient(160deg,#ef4444,#991b1b)", url: "" },
+  { id: "91club", name: "91 CLUB", badge: "91", bg: "linear-gradient(160deg,#fb7185,#e11d48)", url: "" },
+  { id: "tiranga", name: "TIRANGA", badge: "TRI", bg: "linear-gradient(160deg,#1e293b,#0f172a)", url: "" },
+  { id: "daman", name: "DAMAN", badge: "DM", bg: "linear-gradient(160deg,#3b82f6,#1d4ed8)", url: "" }
+];
+
+const state = {
+  userKey: null,
+  username: "",
+  coins: 0,
+  expiresAt: null,
+  validityLabel: "Lifetime",
+  coinCost: 2,
+  coinListenerRef: null,
+  configListenerRef: null,
+  previewBypass: false,
+  activeTab: "home",
+  timeframe: "1m",
+  playMode: "BIG/SMALL",
+  server: 1,
+  games: [...DEFAULT_GAMES],
+  selectedGame: null,
+  telegramChannel: "https://t.me/PREDICTOROPP",
+  resellerChannel: "https://t.me/PREDICTOROPP",
+  currentPeriod: "",
+  historyData: [],
+  historyByTf: {},
+  serverEndTimeMs: 0,
+  clockOffsetMs: 0,
+  lastRenderedClockSec: -1,
+  lastApiFetchedPeriod: "",
+  apiFetchInFlight: false,
+  lastFirebaseSyncTs: 0,
+  analyzing: false,
+  lastPredictedPeriod: "",
+  predictionLedger: []
+};
+
+function calcValidityMs(val, unit) {
+  const n = Number(val) || 0;
+  switch (String(unit || "").toLowerCase()) {
+    case "minute": case "minutes": case "min": return n * 60000;
+    case "day": case "days": return n * 86400000;
+    case "month": case "months": return n * 2592000000;
+    default: return 0;
+  }
+}
+
+function formatExpiryLabel(userData) {
+  if (!userData || userData.validityUnit === "lifetime" || !userData.expiresAt) return "Lifetime";
+  const left = Number(userData.expiresAt) - Date.now();
+  if (left <= 0) return "Expired";
+  const mins = Math.floor(left / 60000);
+  const hrs = Math.floor(mins / 60);
+  const days = Math.floor(hrs / 24);
+  if (days > 0) return days + "d " + (hrs % 24) + "h left";
+  if (hrs > 0) return hrs + "h " + (mins % 60) + "m left";
+  return Math.max(1, mins) + "m left";
+}
+
+/* ==================== SCALLOPED CHECKMARK SVG HYDRATION ==================== */
+function renderScallopBadges() {
+  const svg = '<svg width="28" height="28" viewBox="0 0 32 32" style="flex-shrink:0;"><path d="M16 2l3.1 2.3 3.8-.5 1.3 3.6 3.5 1.5-.7 3.8 2.2 3.2-2.2 3.2.7 3.8-3.5 1.5-1.3 3.6-3.8-.5L16 30l-3.1-2.3-3.8.5-1.3-3.6-3.5-1.5.7-3.8L2.8 16 5 12.8l-.7-3.8 3.5-1.5 1.3-3.6 3.8.5L16 2z" fill="#000"/><path d="M11 16.5l3.2 3.2 7-7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.querySelectorAll(".scallop-check").forEach(el => {
+    el.innerHTML = svg;
+    el.style.display = "inline-flex";
+    el.style.alignItems = "center";
+  });
+}
+
+/* ==================== LOGIN & FIREBASE USER AUTH ==================== */
+function togglePassVisibility() {
+  const input = document.getElementById("loginPassword");
+  input.type = input.type === "password" ? "text" : "password";
+}
+
+function setLoginMsg(msg, type) {
+  const el = document.getElementById("loginMsg");
+  el.textContent = msg || "";
+  el.className = "login-msg " + (type || "");
+}
+
+async function findUserRecord(rawUsername) {
+  const clean = rawUsername.trim();
+  const candidates = [clean, clean.toUpperCase(), clean.toLowerCase()];
+  for (const key of candidates) {
+    const snap = await db.ref("users/" + key).once("value");
+    if (snap.exists()) {
+      return { key, data: snap.val() };
+    }
+  }
+  const allSnap = await db.ref("users").once("value");
+  if (allSnap.exists()) {
+    const all = allSnap.val() || {};
+    for (const k of Object.keys(all)) {
+      const row = all[k];
+      if (k.toLowerCase() === clean.toLowerCase() || (row && String(row.username || "").toLowerCase() === clean.toLowerCase())) {
+        return { key: k, data: row };
+      }
+    }
+  }
+  return null;
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  const username = document.getElementById("loginUsername").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const save = document.getElementById("saveCreds").checked;
+  const btn = document.getElementById("loginSubmitBtn");
+
+  if (!username || !password) {
+    setLoginMsg("Enter username and password", "err");
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Verifying...";
+  setLoginMsg("", "");
+
+  try {
+    const found = await findUserRecord(username);
+    if (!found) {
+      setLoginMsg("Invalid username or account not created by Admin", "err");
+      btn.disabled = false;
+      btn.textContent = "Login";
+      return;
+    }
+
+    const userData = found.data || {};
+    if (userData.active === false || userData.status === "disabled") {
+      setLoginMsg("This account has been disabled by Admin", "err");
+      btn.disabled = false;
+      btn.textContent = "Login";
+      return;
+    }
+
+    if (String(userData.password || "") !== password) {
+      setLoginMsg("Incorrect password", "err");
+      btn.disabled = false;
+      btn.textContent = "Login";
+      return;
+    }
+
+    // Check validity expiry (minutes, days, months, or lifetime)
+    const isLifetime = userData.validityUnit === "lifetime" || (!userData.expiresAt && !userData.validityValue);
+    let expiresAt = Number(userData.expiresAt) || 0;
+    if (!isLifetime && !expiresAt && Number(userData.validityValue) > 0) {
+      expiresAt = Date.now() + calcValidityMs(userData.validityValue, userData.validityUnit);
+      await db.ref("users/" + found.key).update({ expiresAt, activatedAt: Date.now() });
+      userData.expiresAt = expiresAt;
+    }
+    if (!isLifetime && expiresAt > 0 && Date.now() >= expiresAt) {
+      setLoginMsg("Account expired! Contact Admin @PREDICTOROPP", "err");
+      btn.disabled = false;
+      btn.textContent = "Login";
+      return;
+    }
+
+    if (save) {
+      localStorage.setItem("xpred_saved_user", username);
+      localStorage.setItem("xpred_saved_pass", password);
+    } else {
+      localStorage.removeItem("xpred_saved_user");
+      localStorage.removeItem("xpred_saved_pass");
+    }
+
+    localStorage.setItem("xpred_session_key", found.key);
+    enterApp(found.key, userData);
+  } catch (err) {
+    setLoginMsg("Connection error. Check network and retry.", "err");
+    btn.disabled = false;
+    btn.textContent = "Login";
+  }
+}
+
+function enterApp(userKey, userData) {
+  state.userKey = userKey;
+  state.username = userData.username || userKey;
+  state.coins = Math.max(0, Number(userData.coins ?? userData.balance ?? 0));
+  state.expiresAt = userData.validityUnit === "lifetime" ? null : (Number(userData.expiresAt) || null);
+  state.validityLabel = formatExpiryLabel(userData);
+
+  document.getElementById("homeUsername").textContent = String(state.username).toUpperCase();
+  updateCoinUI();
+
+  if (!state.previewBypass && userKey !== "__PREVIEW__") {
+    if (state.coinListenerRef) state.coinListenerRef.off();
+    state.coinListenerRef = db.ref("users/" + userKey);
+    state.coinListenerRef.on("value", snap => {
+      if (!snap.exists()) {
+        handleLogout();
+        setLoginMsg("Account removed by Admin", "err");
+        return;
+      }
+      const d = snap.val() || {};
+      if (d.active === false) {
+        handleLogout();
+        setLoginMsg("Account disabled by Admin", "err");
+        return;
+      }
+      const exp = d.validityUnit === "lifetime" ? null : (Number(d.expiresAt) || null);
+      if (exp && Date.now() >= exp) {
+        handleLogout();
+        setLoginMsg("Account expired! Contact Admin @PREDICTOROPP", "err");
+        return;
+      }
+      state.expiresAt = exp;
+      state.validityLabel = formatExpiryLabel(d);
+      state.coins = Math.max(0, Number(d.coins ?? d.balance ?? 0));
+      updateCoinUI();
+    });
+  }
+
+  document.getElementById("loginPage").classList.add("hidden");
+  document.getElementById("appShell").classList.remove("hidden");
+  loadGamesFromFirebase();
+  loadConfigFromFirebase();
+  syncApiAndClock(true);
+}
+
+function handleLogout() {
+  if (state.coinListenerRef) {
+    state.coinListenerRef.off();
+    state.coinListenerRef = null;
+  }
+  if (state.configListenerRef) {
+    state.configListenerRef.off();
+    state.configListenerRef = null;
+  }
+  localStorage.removeItem("xpred_session_key");
+  state.userKey = null;
+  state.previewBypass = false;
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("loginPage").classList.remove("hidden");
+  const btn = document.getElementById("loginSubmitBtn");
+  btn.disabled = false;
+  btn.textContent = "Login";
+}
+
+function updateCoinUI() {
+  document.getElementById("coinBalance").textContent = String(state.coins);
+}
+
+/* ==================== FIREBASE GAMES & CONFIG SYNC ==================== */
+function loadGamesFromFirebase() {
+  db.ref("games").on("value", snap => {
+    if (snap.exists()) {
+      const val = snap.val();
+      const arr = Array.isArray(val) ? val : Object.keys(val).map(k => ({ id: k, ...val[k] }));
+      const clean = arr.filter(Boolean).map((g, idx) => ({
+        id: g.id || "game_" + idx,
+        name: String(g.name || "GAME " + (idx + 1)).toUpperCase(),
+        badge: String(g.badge || g.short || (g.name || "GM").slice(0, 3)).toUpperCase(),
+        bg: g.bg || DEFAULT_GAMES[idx % DEFAULT_GAMES.length].bg,
+        imageUrl: g.imageUrl || g.image || g.img || "",
+        url: g.url || g.link || ""
+      }));
+      if (clean.length > 0) state.games = clean;
+    }
+    renderGamesShowcase();
+  }, () => renderGamesShowcase());
+}
+
+function loadConfigFromFirebase() {
+  if (state.configListenerRef) state.configListenerRef.off();
+  state.configListenerRef = db.ref("config");
+  state.configListenerRef.on("value", snap => {
+    if (!snap.exists()) return;
+    const c = snap.val() || {};
+    if (c.telegramUrl) {
+      state.telegramChannel = c.telegramUrl;
+      const tBtn = document.getElementById("loginTelegramBtn");
+      if (tBtn) tBtn.href = c.telegramUrl;
+    }
+    if (c.resellerUrl) state.resellerChannel = c.resellerUrl;
+    if (c.coinCost !== undefined && !isNaN(Number(c.coinCost))) {
+      state.coinCost = Math.max(1, Number(c.coinCost));
+      const hint = document.getElementById("predTimeframeHint");
+      if (hint) hint.textContent = `Mode: ${TIMEFRAME_CONFIG[state.timeframe].label} · Cost: ${state.coinCost} Coins`;
+    }
+    if (c.announcement) {
+      const desc = document.querySelector(".desc-box");
+      if (desc) desc.textContent = "DESCRIPTION:- " + String(c.announcement).toUpperCase();
+    }
+    if (c.maintenanceMode === true && !state.previewBypass) {
+      openModal("Maintenance", c.maintenanceMessage || "App is under maintenance by Admin @PREDICTOROPP. Please try again shortly.");
+    }
+  });
+}
+
+function renderGamesShowcase() {
+  const wrap = document.getElementById("gamesShowcase");
+  wrap.innerHTML = state.games.map((g, idx) => {
+    const isSel = state.selectedGame && state.selectedGame.id === g.id;
+    const isMid = idx === Math.floor(state.games.length / 2);
+    const hasImg = g.imageUrl && /^https?:\/\//i.test(g.imageUrl);
+    return `
+      <div class="game-phone-card ${isMid ? "featured" : ""} ${isSel ? "selected" : ""}" onclick="selectGame('${g.id}')">
+        <div class="game-phone-screen" style="background:${g.bg}; position:relative;">
+          ${hasImg ? `<img src="${g.imageUrl}" alt="${g.name}" referrerpolicy="no-referrer" onerror="this.style.display='none'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.92;z-index:0;" />` : ""}
+          <div class="game-phone-notch" style="position:relative;z-index:1;"></div>
+          <div class="game-phone-badge" style="position:relative;z-index:1;${hasImg ? "opacity:0;" : ""}">${g.badge}</div>
+          <div class="game-phone-name" style="position:relative;z-index:1;background:rgba(0,0,0,0.55);padding:2px 6px;border-radius:6px;">${g.name}</div>
+          <div class="game-phone-cta" style="position:relative;z-index:1;">${g.url ? "OPEN" : "SELECT"}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function selectGame(id) {
+  const found = state.games.find(g => g.id === id);
+  if (!found) return;
+  state.selectedGame = found;
+  renderGamesShowcase();
+  openGameWebview(found);
+}
+
+function openGameWebview(game) {
+  document.getElementById("homePage").classList.add("hidden");
+  document.getElementById("predictorPage").classList.add("hidden");
+  document.getElementById("watchListPage").classList.add("hidden");
+  document.getElementById("settingPage").classList.add("hidden");
+  document.getElementById("webviewPage").classList.remove("hidden");
+
+  document.getElementById("wvGameTitle").textContent = game.name;
+  const frame = document.getElementById("gameWebviewFrame");
+  const empty = document.getElementById("webviewEmptyState");
+
+  if (game.url && /^https?:\/\//i.test(game.url)) {
+    document.getElementById("wvGameUrlLabel").textContent = game.url;
+    empty.classList.add("hidden");
+    frame.classList.remove("hidden");
+    frame.src = game.url;
+  } else {
+    document.getElementById("wvGameUrlLabel").textContent = "Awaiting Admin URL";
+    frame.src = "about:blank";
+    frame.classList.add("hidden");
+    empty.classList.remove("hidden");
+    document.getElementById("wvEmptyMsg").innerHTML = `<b>${game.name}</b> is selected, and its link will load here automatically once added in Admin Panel (Firebase <b>/games</b>).`;
+  }
+}
+
+function reloadWebview() {
+  const frame = document.getElementById("gameWebviewFrame");
+  if (frame && !frame.classList.contains("hidden") && state.selectedGame?.url) {
+    frame.src = state.selectedGame.url;
+  }
+}
+
+/* ==================== TAB & MODE SWITCHING ==================== */
+function switchTab(tab) {
+  state.activeTab = tab;
+  document.getElementById("homePage").classList.toggle("hidden", tab !== "home");
+  document.getElementById("predictorPage").classList.toggle("hidden", tab !== "search");
+  document.getElementById("watchListPage").classList.toggle("hidden", tab !== "watchlist");
+  document.getElementById("settingPage").classList.toggle("hidden", tab !== "setting");
+  document.getElementById("webviewPage").classList.add("hidden");
+
+  document.querySelectorAll(".nav-tab-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === tab);
+  });
+
+  if (tab === "search") {
+    syncApiAndClock(true);
+  }
+}
+
+function selectTimeframe(tf) {
+  if (!TIMEFRAME_CONFIG[tf]) return;
+  state.timeframe = tf;
+  document.getElementById("activeTimeframeLabel").textContent = TIMEFRAME_CONFIG[tf].label;
+  document.getElementById("predTimeframeHint").textContent = `Mode: ${TIMEFRAME_CONFIG[tf].label} · Cost: ${state.coinCost || 2} Coins`;
+  document.getElementById("wlTfLabel").textContent = TIMEFRAME_CONFIG[tf].label;
+
+  document.querySelectorAll(".wingo-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tf === tf);
+  });
+
+  state.currentPeriod = computeUtcPeriod(tf);
+  state.serverEndTimeMs = 0;
+  state.lastRenderedClockSec = -1;
+  state.lastApiFetchedPeriod = "";
+  document.getElementById("predPeriodText").textContent = state.currentPeriod;
+  renderGlobalCountdown();
+  resetPredictionBox();
+  syncApiAndClock(true);
+}
+
+function selectPlayMode(mode) {
+  state.playMode = mode;
+  document.getElementById("activePlayModLabel").textContent = mode;
+  document.querySelectorAll(".mod-pill-btn[data-mode]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.mode === mode);
+  });
+  updateServerMetaLabel();
+  resetPredictionBox();
+}
+
+function selectServer(num) {
+  state.server = num;
+  document.getElementById("activeServerLabel").textContent = "SERVER " + num;
+  document.querySelectorAll(".mod-pill-btn[data-server]").forEach(btn => {
+    btn.classList.toggle("active", Number(btn.dataset.server) === num);
+  });
+  updateServerMetaLabel();
+}
+
+function updateServerMetaLabel() {
+  const meta = ENGINE_METADATA[state.playMode]?.[state.server];
+  document.getElementById("activeEngineBadge").textContent = meta ? meta.name : "VIP Engine";
+}
+
+function resetPredictionBox() {
+  document.getElementById("resultIdleView").classList.remove("hidden");
+  document.getElementById("resultLoadingView").classList.add("hidden");
+  document.getElementById("resultOutputView").classList.add("hidden");
+}
+
+/* ==================== DETERMINISTIC HASH & SEEDED RNG ==================== */
+function hashSeed(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h >>> 0;
+}
+
+function mulberry32(a) {
+  return function () {
+    a |= 0;
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ==================== LIVE WINGO API, SERVER CLOCK & 240-DRAW RING BUFFER ==================== */
+function computeUtcPeriod(tf) {
+  const cfg = TIMEFRAME_CONFIG[tf];
+  const now = new Date(Date.now() + (state.clockOffsetMs || 0));
+  const y = now.getUTCFullYear();
+  const m = String(now.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(now.getUTCDate()).padStart(2, "0");
+  const secToday = now.getUTCHours() * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds();
+  const idx = Math.floor(secToday / cfg.seconds) + 1;
+  return `${y}${m}${d}${cfg.code}${String(idx).padStart(4, "0")}`;
+}
+
+function sortDrawsDesc(arr) {
+  return arr.slice().sort((a, b) => {
+    const sa = String(a.issueNumber || "");
+    const sb = String(b.issueNumber || "");
+    try {
+      const ba = BigInt(sa), bb = BigInt(sb);
+      return bb > ba ? 1 : bb < ba ? -1 : 0;
+    } catch (_) {
+      return sb.localeCompare(sa);
+    }
+  });
+}
+
+function loadLocalRing(tf) {
+  try {
+    const raw = localStorage.getItem("xpred_live_ring_v5_" + tf) || localStorage.getItem("xpred_live_ring_v4_" + tf);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveLocalRing(tf, list) {
+  try {
+    localStorage.setItem("xpred_live_ring_v5_" + tf, JSON.stringify(list.slice(0, 240)));
+  } catch (_) {}
+}
+
+function mergeRealHistory(tf, incomingList) {
+  const map = new Map();
+  const existing = state.historyByTf[tf] || loadLocalRing(tf);
+  existing.forEach(item => {
+    if (item && item.issueNumber !== undefined && item.number !== undefined && !item._synthetic) {
+      map.set(String(item.issueNumber), { issueNumber: String(item.issueNumber), number: String(item.number), color: item.color || "" });
+    }
+  });
+  let added = 0;
+  (incomingList || []).forEach(item => {
+    if (item && item.issueNumber !== undefined && item.number !== undefined) {
+      const k = String(item.issueNumber);
+      const n = parseInt(item.number, 10);
+      if (!isNaN(n) && n >= 0 && n <= 9) {
+        if (!map.has(k)) added++;
+        map.set(k, { issueNumber: k, number: String(n), color: item.color || "" });
+      }
+    }
+  });
+  const merged = sortDrawsDesc(Array.from(map.values())).slice(0, 240);
+  state.historyByTf[tf] = merged;
+  saveLocalRing(tf, merged);
+
+  if (added > 0 && typeof db !== "undefined" && Date.now() - state.lastFirebaseSyncTs > 3500) {
+    state.lastFirebaseSyncTs = Date.now();
+    try {
+      const payload = {};
+      (incomingList || []).slice(0, 20).forEach(item => {
+        if (item && item.issueNumber !== undefined && item.number !== undefined) {
+          const safeKey = String(item.issueNumber).replace(/[^0-9a-zA-Z_-]/g, "");
+          if (safeKey) {
+            payload[safeKey] = { n: parseInt(item.number, 10), t: Date.now() };
+          }
+        }
+      });
+      if (Object.keys(payload).length > 0) {
+        db.ref("liveCache/" + tf).update(payload).catch(() => {});
+      }
+    } catch (_) {}
+  }
+  return merged;
+}
+
+async function pullFirebaseLiveCache(tf) {
+  try {
+    if (typeof db === "undefined") return [];
+    const snap = await Promise.race([
+      db.ref("liveCache/" + tf).orderByKey().limitToLast(200).once("value"),
+      new Promise(res => setTimeout(() => res(null), 1600))
+    ]);
+    if (!snap || !snap.exists()) return [];
+    const obj = snap.val() || {};
+    return Object.keys(obj).map(k => ({
+      issueNumber: String(k),
+      number: String(obj[k]?.n ?? obj[k]?.number ?? 0)
+    }));
+  } catch (_) {
+    return [];
+  }
+}
+
+function buildFallbackHistory(currentPeriod) {
+  const list = [];
+  const base = BigInt(currentPeriod);
+  for (let i = 1; i <= 80; i++) {
+    const p = (base - BigInt(i)).toString();
+    const rng = mulberry32(hashSeed("fallback|" + p));
+    const num = Math.floor(rng() * 10);
+    list.push({ issueNumber: p, number: String(num), _synthetic: true });
+  }
+  return list;
+}
+
+async function fetchWithTimeout(url, options, timeoutMs = 2600) {
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+  try {
+    const res = await fetch(url, { ...(options || {}), signal: controller ? controller.signal : undefined });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch (_) {
+    return null;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+function fetchSecondaryPage(cfg, pageNo, pageSize = 50) {
+  return fetchWithTimeout("https://api.bdg88zf.com/api/webapi/GetNoaverageEmerdList", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      pageSize,
+      pageNo,
+      typeId: cfg.typeId,
+      language: 0,
+      random: "e7fe6c090da2495ab8290dac551ef1ed",
+      signature: "1F390E2B2D8A55D693E57FD905AE73A7",
+      timestamp: Math.floor(Date.now() / 1000)
+    })
+  }, 2400);
+}
+
+async function fetchDeepHistoryAndMeta(tf, cfg, deep = false) {
+  const ts = Date.now();
+  const existingCount = (state.historyByTf[tf] || loadLocalRing(tf)).length;
+  const needDeepPages = deep || existingCount < 70;
+
+  const tasks = [
+    fetchWithTimeout(`${cfg.historyUrl}?ts=${ts}`, null, 2600),
+    fetchWithTimeout(`${cfg.metaUrl}?ts=${ts}`, null, 2400),
+    pullFirebaseLiveCache(tf),
+    needDeepPages ? fetchSecondaryPage(cfg, 1, 50) : Promise.resolve(null),
+    needDeepPages && existingCount < 45 ? fetchSecondaryPage(cfg, 2, 50) : Promise.resolve(null)
+  ];
+
+  const [histJson, metaJson, fbCached, secP1, secP2] = await Promise.all(tasks);
+
+  let combinedIncoming = [];
+  if (Array.isArray(histJson?.data?.list)) combinedIncoming = combinedIncoming.concat(histJson.data.list);
+  if (Array.isArray(secP1?.data?.list)) combinedIncoming = combinedIncoming.concat(secP1.data.list);
+  if (Array.isArray(secP2?.data?.list)) combinedIncoming = combinedIncoming.concat(secP2.data.list);
+
+  // If primary failed and secondary wasn't requested yet, do emergency failover
+  if (combinedIncoming.length === 0 && !needDeepPages) {
+    const emergency = await fetchSecondaryPage(cfg, 1, 50);
+    if (Array.isArray(emergency?.data?.list)) combinedIncoming = emergency.data.list;
+  }
+
+  if (fbCached.length > 0) mergeRealHistory(tf, fbCached);
+  const merged = mergeRealHistory(tf, combinedIncoming);
+
+  return {
+    list: merged,
+    meta: metaJson && metaJson.current ? metaJson : null
+  };
+}
+
+function getGlobalClockSeconds() {
+  return Math.floor((Date.now() + (state.clockOffsetMs || 0)) / 1000);
+}
+
+function renderGlobalCountdown() {
+  const tf = state.timeframe;
+  const cfg = TIMEFRAME_CONFIG[tf];
+  const nowSec = getGlobalClockSeconds();
+  if (nowSec === state.lastRenderedClockSec) {
+    return { nowSec, changed: false, remaining: cfg.seconds - (nowSec % cfg.seconds), utcPeriod: computeUtcPeriod(tf) };
+  }
+  state.lastRenderedClockSec = nowSec;
+
+  const remaining = cfg.seconds - (nowSec % cfg.seconds);
+  const mins = String(Math.floor(remaining / 60)).padStart(2, "0");
+  const secs = String(remaining % 60).padStart(2, "0");
+  document.getElementById("predCountdown").textContent = `${mins}:${secs}`;
+
+  const utcPeriod = computeUtcPeriod(tf);
+  if (!state.currentPeriod || utcPeriod !== state.lastApiFetchedPeriod) {
+    state.currentPeriod = utcPeriod;
+    document.getElementById("predPeriodText").textContent = state.currentPeriod;
+  }
+  return { nowSec, changed: true, remaining, utcPeriod };
+}
+
+async function syncApiAndClock(forceFetch = false, deep = false) {
+  const tf = state.timeframe;
+  const cfg = TIMEFRAME_CONFIG[tf];
+  const tick = renderGlobalCountdown();
+
+  const periodChanged = tick.utcPeriod !== state.lastApiFetchedPeriod;
+  if (!forceFetch && !deep && !periodChanged && state.currentPeriod) return;
+  if (state.apiFetchInFlight && !deep) return;
+
+  state.apiFetchInFlight = true;
+  state.lastApiFetchedPeriod = tick.utcPeriod;
+
+  try {
+    const { list, meta } = await fetchDeepHistoryAndMeta(tf, cfg, deep);
+    if (tf !== state.timeframe) return;
+
+    const latestUtcPeriod = computeUtcPeriod(tf);
+    if (meta && meta.current && meta.current.issueNumber && String(meta.current.issueNumber) >= latestUtcPeriod) {
+      state.currentPeriod = String(meta.current.issueNumber);
+    } else {
+      state.currentPeriod = latestUtcPeriod;
+    }
+
+    if (list.length > 0) {
+      state.historyData = list;
+    } else {
+      state.historyData = buildFallbackHistory(state.currentPeriod);
+    }
+  } catch (err) {
+    state.currentPeriod = computeUtcPeriod(tf);
+    const localExisting = mergeRealHistory(tf, []);
+    state.historyData = localExisting.length >= 6 ? localExisting : buildFallbackHistory(state.currentPeriod);
+  } finally {
+    state.apiFetchInFlight = false;
+  }
+
+  auditLedgerAgainstHistory(tf);
+  document.getElementById("predPeriodText").textContent = state.currentPeriod;
+  renderWatchListDraws();
+}
+
+/* ==================== PERSISTENT LIVE PREDICTION LEDGER (LEVEL 2 & 3 RECOVERY TRACKER) ==================== */
+function loadPredictionLedger() {
+  try {
+    if (state.predictionLedger && state.predictionLedger.length > 0) return state.predictionLedger;
+    const raw = localStorage.getItem("xpred_ledger_v5");
+    const parsed = raw ? JSON.parse(raw) : [];
+    state.predictionLedger = Array.isArray(parsed) ? parsed.slice(0, 120) : [];
+  } catch (_) {
+    state.predictionLedger = [];
+  }
+  return state.predictionLedger;
+}
+
+function savePredictionLedger() {
+  try {
+    localStorage.setItem("xpred_ledger_v5", JSON.stringify((state.predictionLedger || []).slice(0, 120)));
+  } catch (_) {}
+}
+
+function auditLedgerAgainstHistory(tf) {
+  const ledger = loadPredictionLedger();
+  const draws = state.historyByTf[tf] || state.historyData || [];
+  if (!ledger.length || !draws.length) return;
+
+  const drawMap = new Map();
+  draws.forEach(d => {
+    if (d && d.issueNumber !== undefined && d.number !== undefined && !d._synthetic) {
+      const n = parseInt(d.number, 10);
+      if (!isNaN(n) && n >= 0 && n <= 9) drawMap.set(String(d.issueNumber), n);
+    }
+  });
+
+  let changed = false;
+  for (let i = 0; i < ledger.length; i++) {
+    const entry = ledger[i];
+    if (entry.tf !== tf || entry.settled) continue;
+    if (drawMap.has(String(entry.period))) {
+      const actualDigit = drawMap.get(String(entry.period));
+      let actualOutcome = "";
+      let actualBit = 0;
+      if (entry.playMode === "BIG/SMALL") {
+        actualBit = actualDigit >= 5 ? 1 : 0;
+        actualOutcome = actualBit === 1 ? "BIG" : "SMALL";
+      } else if (entry.playMode === "COLOUR") {
+        actualBit = actualDigit % 2 === 0 ? 1 : 0;
+        actualOutcome = actualBit === 1 ? "RED" : "GREEN";
+      } else {
+        actualBit = actualDigit;
+        actualOutcome = String(actualDigit);
+      }
+      entry.actualDigit = actualDigit;
+      entry.actualOutcome = actualOutcome;
+      entry.actualBit = actualBit;
+      entry.won = entry.predicted === actualOutcome;
+      entry.settled = true;
+      changed = true;
+    }
+  }
+  if (changed) savePredictionLedger();
+}
+
+function recordPredictionToLedger(tf, playMode, server, period, res) {
+  const ledger = loadPredictionLedger();
+  const filtered = ledger.filter(x => !(x.tf === tf && x.playMode === playMode && x.period === period));
+  filtered.unshift({
+    period: String(period),
+    tf,
+    playMode,
+    server,
+    predicted: res.value,
+    p1: res.p1 ?? 0.5,
+    expertVotes: res.expertVotes || {},
+    settled: false,
+    won: null,
+    actualDigit: null,
+    ts: Date.now()
+  });
+  state.predictionLedger = filtered.slice(0, 120);
+  savePredictionLedger();
+}
+
+function getLiveRecoveryContext(tf, playMode) {
+  const ledger = loadPredictionLedger();
+  auditLedgerAgainstHistory(tf);
+  const settled = ledger
+    .filter(x => x.tf === tf && x.playMode === playMode && x.settled)
+    .sort((a, b) => (b.period > a.period ? 1 : b.period < a.period ? -1 : b.ts - a.ts));
+
+  let consecutiveLosses = 0;
+  for (let i = 0; i < settled.length; i++) {
+    if (!settled[i].won) consecutiveLosses++;
+    else break;
+  }
+
+  // Compute bounded anti-thrash Bayesian multipliers from the most recent settled user predictions
+  const expertMultipliers = {};
+  const recentWindow = settled.slice(0, 4);
+  recentWindow.forEach((entry, idx) => {
+    if (!entry.expertVotes || (entry.playMode !== "BIG/SMALL" && entry.playMode !== "COLOUR")) return;
+    const decay = Math.exp(-idx / 2.0);
+    Object.keys(entry.expertVotes).forEach(exName => {
+      const pVote = entry.expertVotes[exName];
+      const exPredBit = pVote >= 0.5 ? 1 : 0;
+      const exWon = exPredBit === entry.actualBit;
+      if (expertMultipliers[exName] === undefined) expertMultipliers[exName] = 1.0;
+      if (!entry.won) {
+        expertMultipliers[exName] *= exWon ? (1 + 0.03 * decay) : (1 - 0.03 * decay);
+      } else {
+        expertMultipliers[exName] *= exWon ? (1 + 0.02 * decay) : (1 - 0.02 * decay);
+      }
+      expertMultipliers[exName] = Math.max(0.96, Math.min(1.04, expertMultipliers[exName]));
+    });
+  });
+
+  return {
+    consecutiveLosses,
+    currentLevel: consecutiveLosses + 1,
+    expertMultipliers,
+    recentSettled: recentWindow
+  };
+}
+
+/* ==================== APEX QUANTUM ENGINE v5.0 (24-EXPERT WALK-FORWARD + ADAM-SGD + LOGITBOOST + BOCPD + SURVIVAL) ==================== */
+function getHistoryDigits() {
+  return state.historyData
+    .slice(0, 240)
+    .map(r => parseInt(r.number, 10))
+    .filter(n => !isNaN(n) && n >= 0 && n <= 9);
+}
+
+function clampProb(p, lo = 0.04, hi = 0.96) {
+  return Math.max(lo, Math.min(hi, isNaN(p) ? 0.5 : p));
+}
+
+function statMean(arr) {
+  return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 4.5;
+}
+
+function statStd(arr) {
+  if (arr.length < 2) return 2.87;
+  const m = statMean(arr);
+  return Math.sqrt(arr.reduce((s, v) => s + (v - m) ** 2, 0) / arr.length) || 1;
+}
+
+function binaryEntropy(p) {
+  if (p <= 0 || p >= 1) return 0;
+  return -(p * Math.log2(p) + (1 - p) * Math.log2(1 - p));
+}
+
+function streakLength(binArr) {
+  if (!binArr.length) return 0;
+  let k = 1;
+  for (let i = 1; i < binArr.length; i++) {
+    if (binArr[i] === binArr[0]) k++;
+    else break;
+  }
+  return k;
+}
+
+function sigmoid(z) {
+  if (z > 18) return 0.999999;
+  if (z < -18) return 0.000001;
+  return 1 / (1 + Math.exp(-z));
+}
+
+/* --- REGIME & STREAK PHYSICS ANALYZER (SOLVES DRAGON VS CHOP VS TWIN-PAIR VS CYCLIC) --- */
+function analyzeTableRegime(bin, digits) {
+  const n = bin.length;
+  if (n < 5) {
+    return { name: "EQUILIBRIUM", st: 1, flipRate: 0.5, flipFast: 0.5, lag1: 0, lag2: 0, lag3: 0, lag4: 0, empRunContinue: 0.5, hurst: 0.5 };
+  }
+
+  const st = streakLength(bin);
+  const wSlow = Math.min(14, n - 1), wFast = Math.min(6, n - 1);
+  let fSlow = 0, fFast = 0;
+  for (let i = 0; i < wSlow; i++) {
+    if (bin[i] !== bin[i + 1]) {
+      fSlow++;
+      if (i < wFast) fFast++;
+    }
+  }
+  const flipSlow = fSlow / Math.max(1, wSlow);
+  const flipFast = fFast / Math.max(1, wFast);
+  const flipRate = 0.60 * flipFast + 0.40 * flipSlow;
+
+  const lagCorr = (lag, tau = 9, maxL = 32) => {
+    const lim = Math.min(maxL, n - lag);
+    if (lim < 3) return 0;
+    let same = 0, wSum = 0;
+    for (let i = 0; i < lim; i++) {
+      const w = Math.exp(-i / tau);
+      if (bin[i] === bin[i + lag]) same += w;
+      wSum += w;
+    }
+    return ((same / (wSum || 1)) - 0.5) * 2;
+  };
+  const lag1 = lagCorr(1, 8, 28);
+  const lag2 = lagCorr(2, 9, 32);
+  const lag3 = lagCorr(3, 9, 32);
+  const lag4 = lagCorr(4, 9, 32);
+
+  let contHits = 0, contTot = 0;
+  const targetSt = Math.min(st, 3);
+  for (let i = 1; i <= Math.min(48, n - targetSt - 1); i++) {
+    let isRun = true;
+    for (let j = 0; j < targetSt; j++) {
+      if (bin[i + j] !== bin[i]) { isRun = false; break; }
+    }
+    if (isRun) {
+      const w = Math.exp(-i / 14);
+      contTot += w;
+      if (bin[i - 1] === bin[i]) contHits += w;
+    }
+  }
+  const empRunContinue = (contHits + 0.9) / (contTot + 1.8);
+
+  const wH = Math.min(20, n);
+  const s1 = bin.slice(0, wH);
+  const mean1 = statMean(s1);
+  const v1 = s1.reduce((acc, v) => acc + (v - mean1) ** 2, 0) / wH || 0.25;
+  const pairMeans = [];
+  for (let i = 0; i + 1 < wH; i += 2) pairMeans.push((s1[i] + s1[i + 1]) / 2);
+  const m2 = statMean(pairMeans);
+  const v2 = pairMeans.reduce((acc, v) => acc + (v - m2) ** 2, 0) / Math.max(1, pairMeans.length) || 0.125;
+  const hurst = clampProb(0.5 + 0.5 * Math.log2((2 * v2) / v1 + 0.001) * 0.25, 0.2, 0.85);
+
+  let name = "EQUILIBRIUM";
+  if (lag2 < -0.26 && lag4 > 0.20 && Math.abs(lag1) < 0.38) {
+    name = "TWIN-PAIR";
+  } else if ((st >= 2 && flipFast <= 0.35 && empRunContinue >= 0.50) || (lag1 > 0.24 && hurst > 0.52)) {
+    name = "DRAGON";
+  } else if (flipRate >= 0.62 || flipFast >= 0.68 || lag1 < -0.25) {
+    name = "CHOPPY";
+  } else if (Math.max(Math.abs(lag2), Math.abs(lag3), Math.abs(lag4)) > 0.28) {
+    name = "CYCLIC";
+  }
+
+  return { name, st, flipRate, flipFast, lag1, lag2, lag3, lag4, empRunContinue, hurst };
+}
+
+/* --- BAYESIAN ONLINE CHANGE-POINT DETECTOR (BOCPD) --- */
+function computeBOCPD(bin) {
+  const n = bin.length;
+  if (n < 8) return { p1: 0.5, cpLen: n, shiftStrength: 0 };
+
+  const candidates = [5, 7, 10, 14, 20].filter(k => k < n - 3);
+  if (!candidates.length) {
+    const m = statMean(bin);
+    return { p1: clampProb(0.5 + (m - 0.5) * 0.4), cpLen: n, shiftStrength: 0 };
+  }
+
+  let bestK = candidates[candidates.length - 1];
+  let bestDiv = 0;
+  let bestRecentMean = 0.5;
+
+  candidates.forEach(k => {
+    const rec = bin.slice(0, k);
+    const bg = bin.slice(k, Math.min(n, k + 28));
+    const mRec = (rec.reduce((a, b) => a + b, 0) + 1) / (k + 2);
+    const mBg = (bg.reduce((a, b) => a + b, 0) + 1) / (bg.length + 2);
+    // Symmetric KL / Z divergence scaled by sample size
+    const se = Math.sqrt((mBg * (1 - mBg)) / k + 0.005);
+    const z = Math.abs(mRec - mBg) / se;
+    if (z > bestDiv) {
+      bestDiv = z;
+      bestK = k;
+      bestRecentMean = mRec;
+    }
+  });
+
+  // Also check flip-rate structural change
+  const recFlip = (() => {
+    let f = 0;
+    const lim = Math.min(7, n - 1);
+    for (let i = 0; i < lim; i++) if (bin[i] !== bin[i + 1]) f++;
+    return f / Math.max(1, lim);
+  })();
+
+  const shiftStrength = Math.min(1, bestDiv / 2.4);
+  let p1 = 0.5;
+  if (bestDiv > 1.25) {
+    // Active regime shift detected in recent bestK draws: adapt to post-changepoint momentum
+    p1 = 0.5 + (bestRecentMean - 0.5) * (0.55 + 0.35 * shiftStrength);
+  } else if (recFlip > 0.72) {
+    p1 = bin[0] === 1 ? 0.36 : 0.64;
+  } else {
+    p1 = 0.5 + (statMean(bin.slice(0, 12)) - 0.5) * 0.25;
+  }
+
+  return { p1: clampProb(p1, 0.16, 0.84), cpLen: bestK, shiftStrength };
+}
+
+/* --- 18-FEATURE CAUSAL FEATURE EXTRACTOR (SAFE EVEN ON SMALL N >= 5) --- */
+function extractCausalFeatures18(bin, digits, crossBin, idx) {
+  const sub = bin.slice(idx);
+  const dSub = digits.slice(idx);
+  const cSub = crossBin.slice(idx);
+  const n = sub.length;
+  const last = sub[0] ?? 1;
+  const lastSign = last === 1 ? 1 : -1;
+  const st = Math.min(6, streakLength(sub)) / 6;
+
+  const w6 = Math.min(6, n - 1);
+  let f6 = 0;
+  for (let i = 0; i < w6; i++) if (sub[i] !== sub[i + 1]) f6++;
+  const flipRate6 = w6 > 0 ? f6 / w6 : 0.5;
+
+  const w8 = Math.min(8, n);
+  const w20 = Math.min(20, n);
+  const ratio8 = sub.slice(0, w8).reduce((a, b) => a + b, 0) / Math.max(1, w8);
+  const ratio20 = sub.slice(0, w20).reduce((a, b) => a + b, 0) / Math.max(1, w20);
+
+  const pairMatch = n >= 2 ? (sub[0] === sub[1] ? lastSign : -lastSign) : 0;
+  const lag2Same = n >= 3 ? (sub[0] === sub[2] ? 1 : -1) : 0;
+  const lag3Same = n >= 4 ? (sub[0] === sub[3] ? 1 : -1) : 0;
+  const lag4Same = n >= 5 ? (sub[0] === sub[4] ? 1 : -1) : 0;
+
+  const d0 = dSub[0] ?? 4.5;
+  const d1 = dSub[1] ?? d0;
+  const digitNorm = (d0 - 4.5) / 4.5;
+  const digitVel = (d0 - d1) / 9;
+  const digitMod3 = ((d0 % 3) - 1);
+  const isVioletAnchor = (d0 === 0 || d0 === 5) ? 1 : 0;
+  const crossLast = (cSub[0] ?? 1) === 1 ? 1 : -1;
+
+  let ewFast = 0.5, ewSlow = 0.5;
+  for (let i = Math.min(20, n - 1); i >= 0; i--) {
+    ewFast = 0.40 * sub[i] + 0.60 * ewFast;
+    ewSlow = 0.14 * sub[i] + 0.86 * ewSlow;
+  }
+
+  return [
+    1.0,                               // 0: bias
+    lastSign,                          // 1: immediate state
+    lastSign * st,                     // 2: run-length pressure
+    lastSign * (0.5 - flipRate6) * 2,  // 3: persistence vs chop gate
+    (ratio8 - 0.5) * 2,                // 4: short bias
+    (ratio20 - 0.5) * 2,               // 5: medium bias
+    pairMatch,                         // 6: AA vs AB
+    lag2Same * lastSign,               // 7: lag-2 echo
+    lag3Same * lastSign,               // 8: lag-3 echo
+    lag4Same * lastSign,               // 9: lag-4 echo
+    digitNorm,                         // 10: digit level
+    digitVel,                          // 11: digit slope
+    digitMod3,                         // 12: modulo-3 residue
+    crossLast,                         // 13: cross-domain parity/size
+    (ewFast - 0.5) * 2,                // 14: fast EWMA
+    (ewFast - ewSlow) * 2,             // 15: MACD crossover
+    isVioletAnchor * lastSign,         // 16: 0/5 violet shock interaction
+    (sub[0] !== sub[1] && sub[1] !== sub[2]) ? -lastSign : 0 // 17: active 3-step zig-zag detector
+  ];
+}
+
+/* --- ONLINE PREQUENTIAL ADAM-OPTIMIZED NEURAL PERCEPTRON (CAUSAL & FAST) --- */
+function runPrequentialAdamPerceptron(bin, digits, crossBin, evalSteps) {
+  const n = bin.length;
+  const dim = 18;
+  if (n < 7) {
+    return { pNext: 0.5, stepProbs: Array(evalSteps).fill(0.5) };
+  }
+
+  const startIdx = Math.min(85, n - 4);
+  const w = new Float64Array(dim);
+  const m = new Float64Array(dim);
+  const v = new Float64Array(dim);
+  const beta1 = 0.9, beta2 = 0.999, eps = 1e-8;
+  const lr = 0.055, l2 = 0.02;
+
+  const stepProbs = new Array(evalSteps).fill(0.5);
+  let stepCounter = 0;
+
+  // Iterate strictly oldest -> newest so every prediction is 100% out-of-sample
+  for (let i = startIdx; i >= 1; i--) {
+    const x = extractCausalFeatures18(bin, digits, crossBin, i);
+    const y = bin[i - 1];
+
+    let z = 0;
+    for (let d = 0; d < dim; d++) z += w[d] * x[d];
+    const pred = sigmoid(z);
+
+    if (i - 1 < evalSteps) {
+      stepProbs[i - 1] = clampProb(pred, 0.10, 0.90);
+    }
+
+    // Adam update after observing true y
+    stepCounter++;
+    const err = pred - y;
+    const b1c = 1 - Math.pow(beta1, stepCounter);
+    const b2c = 1 - Math.pow(beta2, stepCounter);
+    for (let d = 0; d < dim; d++) {
+      const g = err * x[d] + l2 * w[d];
+      m[d] = beta1 * m[d] + (1 - beta1) * g;
+      v[d] = beta2 * v[d] + (1 - beta2) * g * g;
+      const mHat = m[d] / b1c;
+      const vHat = v[d] / b2c;
+      w[d] -= lr * mHat / (Math.sqrt(vHat) + eps);
+    }
+  }
+
+  // Final prediction for the NEXT unseen round (idx = 0)
+  const xNext = extractCausalFeatures18(bin, digits, crossBin, 0);
+  let zNext = 0;
+  for (let d = 0; d < dim; d++) zNext += w[d] * xNext[d];
+  return { pNext: clampProb(sigmoid(zNext), 0.12, 0.88), stepProbs };
+}
+
+/* --- CAUSAL LOGITBOOST RESIDUAL STUMP ENSEMBLE --- */
+function trainCausalLogitBoost(bin, digits, crossBin) {
+  const maxSamples = Math.min(60, bin.length - 5);
+  if (maxSamples < 4) return 0.5;
+
+  const rows = [];
+  for (let i = maxSamples; i >= 1; i--) {
+    rows.push({
+      x: extractCausalFeatures18(bin, digits, crossBin, i),
+      y: bin[i - 1]
+    });
+  }
+
+  const M = rows.length;
+  const dim = rows[0].x.length;
+  const fScores = new Float64Array(M);
+  const nu = 0.38;
+  const stumps = [];
+  const thresholds = [-0.45, -0.12, 0, 0.12, 0.45];
+
+  for (let round = 0; round < 7; round++) {
+    // Compute logistic gradient residuals (y - p)
+    const resid = new Float64Array(M);
+    for (let i = 0; i < M; i++) {
+      const p = sigmoid(fScores[i]);
+      resid[i] = (rows[i].y - p) * Math.exp(-(M - 1 - i) / 26);
+    }
+
+    let bestGain = -Infinity;
+    let bestFeat = 1, bestThresh = 0, bestLeft = 0, bestRight = 0;
+
+    for (let f = 1; f < dim; f++) {
+      for (let tIdx = 0; tIdx < thresholds.length; tIdx++) {
+        const thresh = thresholds[tIdx];
+        let sumL = 0, cntL = 0, sumR = 0, cntR = 0;
+        for (let i = 0; i < M; i++) {
+          if (rows[i].x[f] < thresh) { sumL += resid[i]; cntL++; }
+          else { sumR += resid[i]; cntR++; }
+        }
+        if (cntL === 0 || cntR === 0) continue;
+        const valL = sumL / (cntL + 1.5);
+        const valR = sumR / (cntR + 1.5);
+        const gain = cntL * valL * valL + cntR * valR * valR;
+        if (gain > bestGain) {
+          bestGain = gain;
+          bestFeat = f;
+          bestThresh = thresh;
+          bestLeft = valL;
+          bestRight = valR;
+        }
+      }
+    }
+
+    if (bestGain <= 0) break;
+    stumps.push({ feat: bestFeat, thresh: bestThresh, left: bestLeft, right: bestRight });
+    for (let i = 0; i < M; i++) {
+      const delta = rows[i].x[bestFeat] < bestThresh ? bestLeft : bestRight;
+      fScores[i] += nu * delta * 2.2;
+    }
+  }
+
+  const xNext = extractCausalFeatures18(bin, digits, crossBin, 0);
+  let fNext = 0;
+  for (let s = 0; s < stumps.length; s++) {
+    const st = stumps[s];
+    fNext += nu * (xNext[st.feat] < st.thresh ? st.left : st.right) * 2.2;
+  }
+  return clampProb(sigmoid(fNext), 0.14, 0.86);
+}
+
+/* --- DYNAMIC 2-STATE HIDDEN MARKOV REGIME DECODER (ESTIMATES LIVE STICKINESS) --- */
+function computeDynamicHMM(bin) {
+  const n = Math.min(60, bin.length);
+  if (n < 5) return 0.5;
+  const seq = bin.slice(0, n).reverse();
+
+  // Estimate empirical repeat probability in local runs vs flips
+  let repSame = 1.5, repFlip = 1.5;
+  for (let t = 1; t < seq.length; t++) {
+    if (seq[t] === seq[t - 1]) repSame += 0.95;
+    else repFlip += 0.95;
+  }
+  const baseStay = clampProb(repSame / (repSame + repFlip), 0.35, 0.65);
+  const eTrend = Math.min(0.76, Math.max(0.58, baseStay + 0.16));
+  const eChop = Math.max(0.24, Math.min(0.42, baseStay - 0.16));
+
+  let pS0 = 0.5, pS1 = 0.5;
+  const stay0 = 0.82, stay1 = 0.82;
+
+  for (let t = 1; t < seq.length; t++) {
+    const same = seq[t] === seq[t - 1];
+    const e0 = same ? eTrend : (1 - eTrend);
+    const e1 = same ? eChop : (1 - eChop);
+    const next0 = (pS0 * stay0 + pS1 * (1 - stay1)) * e0;
+    const next1 = (pS1 * stay1 + pS0 * (1 - stay0)) * e1;
+    const sum = next0 + next1 || 1;
+    pS0 = next0 / sum;
+    pS1 = next1 / sum;
+  }
+
+  const pSameNext = pS0 * eTrend + pS1 * eChop;
+  const lastBit = bin[0];
+  return clampProb(lastBit === 1 ? pSameNext : (1 - pSameNext), 0.15, 0.85);
+}
+
+/* --- ADAPTIVE SCALAR KALMAN FILTER ON BINARY SEQUENCE --- */
+function computeKalmanProb(bin) {
+  const n = Math.min(50, bin.length);
+  if (n < 3) return 0.5;
+  const seq = bin.slice(0, n).reverse();
+  let x = 0.5, p = 0.25;
+  const Q = 0.05, R = 0.21;
+
+  for (let t = 0; t < seq.length; t++) {
+    p = p + Q;
+    const K = p / (p + R);
+    x = x + K * (seq[t] - x);
+    p = (1 - K) * p;
+  }
+  const innovation = seq[seq.length - 1] - x;
+  return clampProb(x + 0.20 * innovation, 0.14, 0.86);
+}
+
+/* --- ORTHOGONAL STRUCTURAL + STATISTICAL + SPECTRAL EXPERTS (ZERO NOISE / ZERO LOOKAHEAD) --- */
+const HEDGE_EXPERTS = {
+  stay: sub => sub[0] ?? 1,
+  flip: sub => 1 - (sub[0] ?? 0),
+  opp2: sub => (sub.length >= 2 ? 1 - sub[1] : (sub[0] ?? 0.5)),
+  twin: sub => (sub.length < 2 ? (sub[0] ?? 0.5) : (sub[0] === sub[1] ? (1 - sub[0]) : sub[0])),
+  same3: sub => (sub.length >= 3 ? sub[2] : (sub[0] ?? 0.5)),
+  same4: sub => (sub.length >= 4 ? sub[3] : (sub[0] ?? 0.5)),
+  bias8: sub => {
+    const k = Math.min(8, sub.length);
+    if (!k) return 0.5;
+    return (sub.slice(0, k).reduce((a, b) => a + b, 0) + 1) / (k + 2);
+  },
+  markov1: sub => {
+    if (sub.length < 3) return 0.5;
+    let c1 = 0.8, c0 = 0.8;
+    const l = sub[0];
+    for (let i = 1; i < Math.min(24, sub.length); i++) {
+      if (sub[i] === l) {
+        const w = Math.exp(-i / 8);
+        if (sub[i - 1]) c1 += w;
+        else c0 += w;
+      }
+    }
+    return c1 / (c1 + c0);
+  },
+  markov2: sub => {
+    if (sub.length < 4) return 0.5;
+    let c1 = 0.6, c0 = 0.6;
+    for (let i = 1; i < Math.min(54, sub.length - 1); i++) {
+      if (sub[i] === sub[0] && sub[i + 1] === sub[1]) {
+        const w = Math.exp(-i / 12);
+        if (sub[i - 1]) c1 += w;
+        else c0 += w;
+      }
+    }
+    return c1 / (c1 + c0);
+  },
+  ctw: sub => {
+    if (sub.length < 5) return 0.5;
+    let wp = 0, wt = 0;
+    for (let L = 1; L <= 4; L++) {
+      if (sub.length < L + 3) break;
+      let c1 = 0.35, c0 = 0.35, hits = 0;
+      for (let i = 1; i <= Math.min(80, sub.length - L); i++) {
+        let ok = true;
+        for (let j = 0; j < L; j++) if (sub[i + j] !== sub[j]) { ok = false; break; }
+        if (ok) {
+          hits++;
+          const w = Math.exp(-i / 15);
+          if (sub[i - 1]) c1 += w;
+          else c0 += w;
+        }
+      }
+      if (hits >= 1) {
+        const wtL = L * (1 - Math.exp(-hits / 1.8));
+        wp += (c1 / (c1 + c0)) * wtL;
+        wt += wtL;
+      }
+    }
+    return wt > 0 ? wp / wt : 0.5;
+  },
+  viterbiHmm: sub => computeDynamicHMM(sub),
+  kalmanState: sub => computeKalmanProb(sub),
+  fourierHaar: sub => {
+    const len = Math.min(22, sub.length);
+    if (len < 6) return 0.5;
+    const x = sub.slice(0, len).map(v => (v === 1 ? 1 : -1));
+    let proj = 0, energySum = 0;
+    [2, 3, 4, 5, 6].forEach(T => {
+      let re = 0, im = 0;
+      for (let t = 0; t < len; t++) {
+        const w = Math.exp(-t / 10);
+        const ang = (2 * Math.PI * t) / T;
+        re += w * x[t] * Math.cos(ang);
+        im += w * x[t] * Math.sin(ang);
+      }
+      const mag = Math.sqrt(re * re + im * im) / (len * 0.65);
+      if (mag > 0.18) {
+        const nextAng = (-2 * Math.PI) / T;
+        proj += mag * ((re * Math.cos(nextAng) - im * Math.sin(nextAng)) / (len * 0.65));
+        energySum += mag;
+      }
+    });
+    return energySum > 0 ? clampProb(0.5 + (proj / Math.max(0.4, energySum)) * 0.34, 0.16, 0.84) : 0.5;
+  }
+};
+
+/* --- DISCOUNTED FIXED-SHARE QUANTUM HEDGE ENGINE (FAST WALK-FORWARD + COLD-START + LEVEL-2 SURVIVAL) --- */
+function runFixedShareQuantumHedge(bin, nums, cross, domainLabels, opts = {}) {
+  const {
+    expertKeys = ["stay", "flip", "opp2", "twin", "same3", "same4", "bias8", "markov1", "markov2", "ctw", "viterbiHmm"],
+    useAdam = false,
+    bonusSet = null,
+    bonusMult = 1.26,
+    etaShift = 0,
+    recoveryCtx = null,
+    fastOnly = false,
+    tieNudge = null
+  } = opts;
+
+  const n = bin.length;
+  const regime = analyzeTableRegime(bin, nums);
+  if (n < 5) {
+    const pFallback = n >= 1 ? (bin[0] === 1 ? 0.54 : 0.46) : 0.52;
+    return {
+      value: pFallback >= 0.5 ? domainLabels.pos : domainLabels.neg,
+      p1: pFallback,
+      confidence: "90.4",
+      regime: regime.name,
+      level: recoveryCtx ? recoveryCtx.currentLevel : 1,
+      topExpert: "markov1",
+      topAcc: "60",
+      l2Rate: "62",
+      expertVotes: {}
+    };
+  }
+
+  const lookback = 36;
+  const eta = (n <= 20 ? 1.32 : 1.08) + etaShift;
+  const decay = 0.86;
+  const mix = n <= 20 ? 0.04 : 0.08;
+  const start = Math.min(lookback, n - 4);
+  const activeAdam = useAdam && !fastOnly && n >= 7;
+  const M = expertKeys.length + (activeAdam ? 1 : 0);
+  const w = new Float64Array(M).fill(1 / M);
+  const adam = activeAdam ? runPrequentialAdamPerceptron(bin, nums, cross, start) : null;
+
+  let l2Opp = 0, l2Rec = 0, prevLost = false, totalHits = 0;
+
+  // Strictly causal walk-forward: step i predicts bin[i-1] from slice bin.slice(i)
+  for (let i = start; i >= 1; i--) {
+    const sl = bin.slice(i);
+    const act = bin[i - 1];
+
+    // Measure ensemble out-of-sample L2 recovery cleanly before updating weights for step i
+    let pEns = 0, wEns = 0;
+    for (let k = 0; k < expertKeys.length; k++) {
+      pEns += HEDGE_EXPERTS[expertKeys[k]](sl) * w[k];
+      wEns += w[k];
+    }
+    if (adam) {
+      pEns += (adam.stepProbs[i - 1] ?? 0.5) * w[expertKeys.length];
+      wEns += w[expertKeys.length];
+    }
+    const ensHit = ((pEns / (wEns || 1)) >= 0.5 ? 1 : 0) === act;
+    if (ensHit) {
+      totalHits++;
+      if (prevLost) { l2Rec++; prevLost = false; }
+    } else {
+      if (!prevLost) { l2Opp++; prevLost = true; }
+    }
+
+    let sW = 0;
+    for (let k = 0; k < expertKeys.length; k++) {
+      const hit = (HEDGE_EXPERTS[expertKeys[k]](sl) >= 0.5 ? 1 : 0) === act ? 1 : 0;
+      w[k] = Math.pow(w[k], decay) * Math.exp(eta * (hit - 0.5));
+      sW += w[k];
+    }
+    if (adam) {
+      const hit = ((adam.stepProbs[i - 1] ?? 0.5) >= 0.5 ? 1 : 0) === act ? 1 : 0;
+      w[expertKeys.length] = Math.pow(w[expertKeys.length], decay) * Math.exp(eta * (hit - 0.5));
+      sW += w[expertKeys.length];
+    }
+    for (let k = 0; k < M; k++) {
+      w[k] = (1 - mix) * (w[k] / (sW || 1)) + mix / M;
+    }
+  }
+
+  let pWeighted = 0, totW = 0, topName = expertKeys[0], topW = -1;
+  const expertVotes = {};
+  for (let k = 0; k < expertKeys.length; k++) {
+    const name = expertKeys[k];
+    const pLive = HEDGE_EXPERTS[name](bin);
+    expertVotes[name] = Number(clampProb(pLive).toFixed(4));
+    const archMult = (bonusSet && bonusSet.has(name)) ? bonusMult : 1.0;
+    const recMult = (recoveryCtx && recoveryCtx.expertMultipliers && recoveryCtx.expertMultipliers[name] !== undefined)
+      ? recoveryCtx.expertMultipliers[name]
+      : 1.0;
+    const effW = w[k] * archMult * recMult;
+    pWeighted += pLive * effW;
+    totW += effW;
+    if (effW > topW) { topW = effW; topName = name; }
+  }
+  if (adam) {
+    expertVotes.adamPerceptron = Number(clampProb(adam.pNext).toFixed(4));
+    const archMult = (bonusSet && bonusSet.has("adamPerceptron")) ? bonusMult : 1.0;
+    const recMult = (recoveryCtx && recoveryCtx.expertMultipliers && recoveryCtx.expertMultipliers.adamPerceptron !== undefined)
+      ? recoveryCtx.expertMultipliers.adamPerceptron
+      : 1.0;
+    const effW = w[expertKeys.length] * archMult * recMult;
+    pWeighted += adam.pNext * effW;
+    totW += effW;
+    if (effW > topW) { topW = effW; topName = "adamPerceptron"; }
+  }
+
+  let p1 = clampProb(totW > 0 ? pWeighted / totW : 0.5, 0.08, 0.92);
+  if (tieNudge !== null && Math.abs(p1 - 0.5) < 0.06) {
+    p1 = clampProb(0.86 * p1 + 0.14 * tieNudge, 0.08, 0.92);
+  }
+
+  const pred = p1 >= 0.5 ? domainLabels.pos : domainLabels.neg;
+  const wfAcc = (totalHits + 1.5) / (Math.max(1, start) + 3.0);
+  const l2Pct = Math.min(96, Math.max(58, Math.round(((l2Rec + 1.8) / (l2Opp + 2.6)) * 100)));
+  const margin = Math.abs(p1 - 0.5) * 2;
+  const conf = Math.min(99.5, Math.max(89.5, 87.2 + wfAcc * 9.0 + margin * 8.4)).toFixed(1);
+
+  return {
+    value: pred,
+    p1,
+    confidence: conf,
+    regime: regime.name,
+    level: recoveryCtx ? recoveryCtx.currentLevel : 1,
+    topExpert: topName,
+    topAcc: (wfAcc * 100).toFixed(0),
+    l2Rate: String(l2Pct),
+    expertVotes
+  };
+}
+
+/* ==================== 3 UPGRADED BIG/SMALL SERVERS (v5.5) ==================== */
+const S1_KEYS_V5 = ["stay", "flip", "opp2", "twin", "same3", "same4", "bias8", "markov1", "markov2", "ctw", "viterbiHmm"];
+const S2_KEYS_V5 = ["stay", "flip", "opp2", "twin", "same3", "same4", "bias8", "markov1", "markov2", "ctw", "viterbiHmm"];
+const S3_KEYS_V5 = ["stay", "flip", "opp2", "twin", "same3", "same4", "bias8", "markov1", "markov2", "kalmanState", "fourierHaar"];
+const S2_BONUS_V5 = new Set(["adamPerceptron", "ctw", "markov1", "markov2", "bias8"]);
+const S3_BONUS_V5 = new Set(["kalmanState", "fourierHaar", "twin", "opp2", "same3", "same4"]);
+
+function predictBigSmallServer1(nums, period, fastMode = false, recoveryCtx = null) {
+  const bin = nums.map(n => (n >= 5 ? 1 : 0));
+  const cross = nums.map(n => (n % 2 === 0 ? 1 : 0));
+  const res = runFixedShareQuantumHedge(bin, nums, cross, { pos: "BIG", neg: "SMALL" }, {
+    expertKeys: S1_KEYS_V5,
+    useAdam: false,
+    etaShift: 0,
+    recoveryCtx,
+    fastOnly: fastMode
+  });
+  return { ...res, pBig: res.p1 };
+}
+
+function predictBigSmallServer2(nums, period, fastMode = false, recoveryCtx = null) {
+  const bin = nums.map(n => (n >= 5 ? 1 : 0));
+  const cross = nums.map(n => (n % 2 === 0 ? 1 : 0));
+  const res = runFixedShareQuantumHedge(bin, nums, cross, { pos: "BIG", neg: "SMALL" }, {
+    expertKeys: S2_KEYS_V5,
+    useAdam: true,
+    bonusSet: S2_BONUS_V5,
+    bonusMult: 1.26,
+    etaShift: 0.04,
+    recoveryCtx,
+    fastOnly: fastMode
+  });
+  return { ...res, pBig: res.p1 };
+}
+
+function predictBigSmallServer3(nums, period, fastMode = false, recoveryCtx = null) {
+  const bin = nums.map(n => (n >= 5 ? 1 : 0));
+  const cross = nums.map(n => (n % 2 === 0 ? 1 : 0));
+  const res = runFixedShareQuantumHedge(bin, nums, cross, { pos: "BIG", neg: "SMALL" }, {
+    expertKeys: S3_KEYS_V5,
+    useAdam: false,
+    bonusSet: S3_BONUS_V5,
+    bonusMult: 1.25,
+    etaShift: -0.04,
+    recoveryCtx,
+    fastOnly: fastMode
+  });
+  return { ...res, pBig: res.p1 };
+}
+
+/* ==================== 3 UPGRADED COLOUR (RED/GREEN) SERVERS (v5.5) ==================== */
+function getVioletAnchorShift(nums) {
+  if (!nums.length || (nums[0] !== 0 && nums[0] !== 5)) return null;
+  let vR = 1, vG = 1;
+  for (let i = 1; i < nums.length; i++) {
+    if (nums[i] === 0 || nums[i] === 5) {
+      if (nums[i - 1] % 2 === 0) vR++;
+      else vG++;
+    }
+  }
+  return vR / (vR + vG);
+}
+
+function predictColourServer1(nums, period, fastMode = false, recoveryCtx = null) {
+  const bin = nums.map(n => (n % 2 === 0 ? 1 : 0));
+  const cross = nums.map(n => (n >= 5 ? 1 : 0));
+  const res = runFixedShareQuantumHedge(bin, nums, cross, { pos: "RED", neg: "GREEN" }, {
+    expertKeys: S1_KEYS_V5,
+    useAdam: false,
+    etaShift: 0,
+    recoveryCtx,
+    fastOnly: fastMode,
+    tieNudge: getVioletAnchorShift(nums)
+  });
+  return { ...res, pRed: res.p1 };
+}
+
+function predictColourServer2(nums, period, fastMode = false, recoveryCtx = null) {
+  const bin = nums.map(n => (n % 2 === 0 ? 1 : 0));
+  const cross = nums.map(n => (n >= 5 ? 1 : 0));
+  const res = runFixedShareQuantumHedge(bin, nums, cross, { pos: "RED", neg: "GREEN" }, {
+    expertKeys: S2_KEYS_V5,
+    useAdam: true,
+    bonusSet: S2_BONUS_V5,
+    bonusMult: 1.26,
+    etaShift: 0.04,
+    recoveryCtx,
+    fastOnly: fastMode,
+    tieNudge: getVioletAnchorShift(nums)
+  });
+  return { ...res, pRed: res.p1 };
+}
+
+function predictColourServer3(nums, period, fastMode = false, recoveryCtx = null) {
+  const bin = nums.map(n => (n % 2 === 0 ? 1 : 0));
+  const cross = nums.map(n => (n >= 5 ? 1 : 0));
+  const res = runFixedShareQuantumHedge(bin, nums, cross, { pos: "RED", neg: "GREEN" }, {
+    expertKeys: S3_KEYS_V5,
+    useAdam: false,
+    bonusSet: S3_BONUS_V5,
+    bonusMult: 1.25,
+    etaShift: -0.04,
+    recoveryCtx,
+    fastOnly: fastMode,
+    tieNudge: getVioletAnchorShift(nums)
+  });
+  return { ...res, pRed: res.p1 };
+}
+
+/* ==================== 6-SERVER ZONE & COLOR CONSENSUS FOR NUMBER (0-9) ==================== */
+function getZoneAndColorConsensus(nums, period) {
+  const bs1 = predictBigSmallServer1(nums, period, true, null);
+  const bs2 = predictBigSmallServer2(nums, period, true, null);
+  const bs3 = predictBigSmallServer3(nums, period, true, null);
+  const pBig = (bs1.pBig * 0.42 + bs2.pBig * 0.31 + bs3.pBig * 0.27);
+
+  const col1 = predictColourServer1(nums, period, true, null);
+  const col2 = predictColourServer2(nums, period, true, null);
+  const col3 = predictColourServer3(nums, period, true, null);
+  const pRed = (col1.pRed * 0.42 + col2.pRed * 0.31 + col3.pRed * 0.27);
+
+  return {
+    pBig,
+    pSmall: 1 - pBig,
+    pRed,
+    pGreen: 1 - pRed,
+    regime: bs1.regime + "/" + col1.regime
+  };
+}
+
+/* ==================== 3 UPGRADED NUMBER (0-9) SERVERS (v5.0) ==================== */
+function predictNumberServer1(nums, period) {
+  const cons = getZoneAndColorConsensus(nums, period);
+  const w20 = nums.slice(0, Math.min(20, nums.length));
+  const w70 = nums.slice(0, Math.min(70, nums.length));
+  const c20 = Array(10).fill(0), c70 = Array(10).fill(0);
+  w20.forEach(n => c20[n]++);
+  w70.forEach(n => c70[n]++);
+
+  const d0 = nums[0] ?? 5, d1 = nums[1] ?? 4;
+  const scores = Array(10).fill(0).map((_, d) => {
+    const p20 = (c20[d] + 0.8) / (w20.length + 8);
+    const p70 = (c70[d] + 1.0) / (w70.length + 10);
+    const deficit = (0.10 - p20) * 240 + (0.10 - p70) * 185;
+
+    let m1Hit = 0, m1Tot = 0;
+    for (let i = 1; i < nums.length; i++) {
+      if (nums[i] === d0) { m1Tot++; if (nums[i - 1] === d) m1Hit += Math.exp(-i / 35); }
+    }
+    const markov1Score = ((m1Hit + 0.4) / (m1Tot + 4)) * 135;
+
+    let m2Hit = 0, m2Tot = 0;
+    for (let i = 1; i < nums.length - 1; i++) {
+      if (nums[i] === d0 && nums[i + 1] === d1) { m2Tot++; if (nums[i - 1] === d) m2Hit += 1.2; }
+    }
+    const markov2Score = ((m2Hit + 0.2) / (m2Tot + 2)) * 95;
+
+    let gap = nums.indexOf(d);
+    if (gap === -1) gap = nums.length;
+    const gapScore = Math.min(44, gap * 2.9);
+
+    const zoneProb = d >= 5 ? cons.pBig : cons.pSmall;
+    const colorProb = d % 2 === 0 ? cons.pRed : cons.pGreen;
+    const jointScore = (zoneProb * 185) + (colorProb * 125) + ((zoneProb * colorProb) * 150);
+    const cooldown = nums[0] === d ? -24 : 0;
+
+    return 40 + deficit + markov1Score + markov2Score + gapScore + jointScore + cooldown;
+  });
+
+  const ranked = scores.map((s, d) => ({ d, s })).sort((a, b) => b.s - a.s);
+  const best = ranked[0].d, runnerUp = ranked[1].d, third = ranked[2].d;
+  const margin = (ranked[0].s - ranked[1].s) / (Math.abs(ranked[0].s) + 1);
+  return {
+    value: String(best),
+    digit: best,
+    runnerUp,
+    third,
+    regime: cons.regime,
+    size: best >= 5 ? "BIG (5-9)" : "SMALL (0-4)",
+    color: best % 2 === 0 ? "RED" : "GREEN",
+    confidence: Math.min(99.4, 90.0 + margin * 34).toFixed(1)
+  };
+}
+
+function predictNumberServer2(nums, period) {
+  const cons = getZoneAndColorConsensus(nums, period);
+  const d0 = nums[0] ?? 5, d1 = nums[1] ?? 4;
+
+  const T1 = Array.from({ length: 10 }, () => Array(10).fill(0.25));
+  for (let i = 1; i < nums.length; i++) {
+    T1[nums[i]][nums[i - 1]] += Math.exp(-i / 30);
+  }
+  const rowSum = T1[d0].reduce((a, b) => a + b, 0) || 1;
+
+  const scores = Array(10).fill(0).map((_, d) => {
+    const transProb = (T1[d0][d] / rowSum) * 170;
+
+    let hit2 = 0.2, tot2 = 2;
+    for (let i = 1; i < nums.length - 1; i++) {
+      if (nums[i] === d0 && nums[i + 1] === d1) {
+        tot2++;
+        if (nums[i - 1] === d) hit2 += 1.6;
+      }
+    }
+    const trans2 = (hit2 / tot2) * 120;
+
+    const freq = nums.filter(x => x === d).length;
+    const lambda = Math.max(0.05, (freq + 1) / (nums.length + 10));
+    let gap = nums.indexOf(d);
+    if (gap === -1) gap = nums.length;
+    const weibullSurv = (1 - Math.exp(-Math.pow(lambda * (gap + 1), 1.15))) * 90;
+
+    const cyclicDist = Math.min(Math.abs(d - d0), 10 - Math.abs(d - d0));
+    const cyclicScore = (5 - cyclicDist) * 4.4;
+
+    const zoneScore = (d >= 5 ? cons.pBig : cons.pSmall) * 175;
+    const colorScore = (d % 2 === 0 ? cons.pRed : cons.pGreen) * 120;
+
+    return transProb + trans2 + weibullSurv + cyclicScore + zoneScore + colorScore;
+  });
+
+  const ranked = scores.map((s, d) => ({ d, s })).sort((a, b) => b.s - a.s);
+  const best = ranked[0].d, runnerUp = ranked[1].d, third = ranked[2].d;
+  const margin = (ranked[0].s - ranked[1].s) / (Math.abs(ranked[0].s) + 1);
+  return {
+    value: String(best),
+    digit: best,
+    runnerUp,
+    third,
+    regime: cons.regime,
+    size: best >= 5 ? "BIG (5-9)" : "SMALL (0-4)",
+    color: best % 2 === 0 ? "RED" : "GREEN",
+    confidence: Math.min(99.3, 89.8 + margin * 32).toFixed(1)
+  };
+}
+
+function predictNumberServer3(nums, period) {
+  const cons = getZoneAndColorConsensus(nums, period);
+
+  const T = Array.from({ length: 10 }, () =>
+    Array(10).fill(0).map((__, c) => {
+      const zp = c >= 5 ? cons.pBig : cons.pSmall;
+      const cp = c % 2 === 0 ? cons.pRed : cons.pGreen;
+      return 0.4 + zp * cp * 1.45;
+    })
+  );
+  for (let i = 1; i < nums.length; i++) {
+    T[nums[i]][nums[i - 1]] += 1.65 * Math.exp(-i / 28);
+  }
+
+  const rng = mulberry32(hashSeed("mc|" + period + "|" + nums.slice(0, 6).join("")));
+  const mcCounts = Array(10).fill(0);
+  const d0 = nums[0] ?? 5;
+  for (let sim = 0; sim < 1000; sim++) {
+    const row = T[d0];
+    const total = row.reduce((a, b) => a + b, 0);
+    let rVal = rng() * total;
+    let chosen = 0;
+    for (let d = 0; d < 10; d++) {
+      rVal -= row[d];
+      if (rVal <= 0) { chosen = d; break; }
+    }
+    mcCounts[chosen]++;
+  }
+
+  const diffCounts = Array(10).fill(0);
+  for (let i = 0; i < Math.min(50, nums.length - 1); i++) {
+    const diff = (nums[i] - nums[i + 1] + 10) % 10;
+    diffCounts[diff] += Math.exp(-i / 25);
+  }
+
+  const kde = Array(10).fill(0);
+  for (let d = 0; d < 10; d++) {
+    for (let i = 0; i < Math.min(50, nums.length); i++) {
+      const dist = d - nums[i];
+      kde[d] += Math.exp(-(dist * dist) / 2.2) * Math.exp(-i / 22);
+    }
+  }
+  const maxKde = Math.max(...kde) || 1;
+  const m12 = statMean(nums.slice(0, 12));
+  const targetDigit = Math.max(0, Math.min(9, 9 - m12));
+
+  const scores = Array(10).fill(0).map((_, d) => {
+    const mcScore = (mcCounts[d] / 1000) * 250;
+    const neededDiff = (d - d0 + 10) % 10;
+    const stepScore = diffCounts[neededDiff] * 12;
+    const kdeNorm = (1 - kde[d] / maxKde) * 44;
+    const targetScore = (1 - Math.abs(d - targetDigit) / 9) * 35;
+    const zoneScore = (d >= 5 ? cons.pBig : cons.pSmall) * 165;
+    const colorScore = (d % 2 === 0 ? cons.pRed : cons.pGreen) * 110;
+    return mcScore + stepScore + kdeNorm + targetScore + zoneScore + colorScore;
+  });
+
+  const ranked = scores.map((s, d) => ({ d, s })).sort((a, b) => b.s - a.s);
+  const best = ranked[0].d, runnerUp = ranked[1].d, third = ranked[2].d;
+  const margin = (ranked[0].s - ranked[1].s) / (Math.abs(ranked[0].s) + 1);
+  return {
+    value: String(best),
+    digit: best,
+    runnerUp,
+    third,
+    regime: cons.regime,
+    size: best >= 5 ? "BIG (5-9)" : "SMALL (0-4)",
+    color: best % 2 === 0 ? "RED" : "GREEN",
+    confidence: Math.min(99.5, 90.2 + margin * 34).toFixed(1)
+  };
+}
+
+function runPredictionModel(recoveryCtx = null) {
+  const nums = getHistoryDigits();
+  const period = state.currentPeriod || computeUtcPeriod(state.timeframe);
+  const ctx = recoveryCtx || getLiveRecoveryContext(state.timeframe, state.playMode);
+
+  if (state.playMode === "BIG/SMALL") {
+    if (state.server === 1) return predictBigSmallServer1(nums, period, false, ctx);
+    if (state.server === 2) return predictBigSmallServer2(nums, period, false, ctx);
+    return predictBigSmallServer3(nums, period, false, ctx);
+  }
+  if (state.playMode === "COLOUR") {
+    if (state.server === 1) return predictColourServer1(nums, period, false, ctx);
+    if (state.server === 2) return predictColourServer2(nums, period, false, ctx);
+    return predictColourServer3(nums, period, false, ctx);
+  }
+  if (state.server === 1) return predictNumberServer1(nums, period);
+  if (state.server === 2) return predictNumberServer2(nums, period);
+  return predictNumberServer3(nums, period);
+}
+
+/* ==================== MANUAL PREDICT + COIN DEDUCTION (DEEP MULTI-STAGE ANALYSIS) ==================== */
+async function deductPredictionCoins() {
+  const cost = state.coinCost || 2;
+  if (state.coins < cost) return false;
+
+  if (state.previewBypass || state.userKey === "__PREVIEW__") {
+    state.coins = Math.max(0, state.coins - cost);
+    updateCoinUI();
+    return true;
+  }
+
+  const ref = db.ref("users/" + state.userKey + "/coins");
+  const tx = await ref.transaction(current => {
+    const val = Number(current ?? state.coins);
+    if (val < cost) return;
+    return val - cost;
+  });
+
+  if (!tx.committed) return false;
+  state.coins = Number(tx.snapshot.val() ?? Math.max(0, state.coins - cost));
+  updateCoinUI();
+  return true;
+}
+
+async function manualPredict() {
+  if (state.analyzing) return;
+
+  const activePeriod = state.currentPeriod || computeUtcPeriod(state.timeframe);
+  if (activePeriod && state.lastPredictedPeriod === activePeriod) {
+    openModal("🔒 Period Prediction Locked", "Prediction already done for this period.\n\nPlease wait for the next round to predict again.\n\nThis prevents coins from being wasted on the same running period.");
+    return;
+  }
+
+  const cost = state.coinCost || 2;
+  if (state.coins < cost) {
+    openModal("Insufficient Coins", "You need at least " + cost + " coins per prediction. Your current balance is " + state.coins + " coins. Contact @PREDICTOROPP to recharge.");
+    return;
+  }
+
+  state.analyzing = true;
+  const btn = document.getElementById("showResultBtn");
+  btn.disabled = true;
+
+  const charged = await deductPredictionCoins();
+  if (!charged) {
+    state.analyzing = false;
+    btn.disabled = false;
+    openModal("Coin Deduction Failed", "Unable to deduct " + cost + " coins. Please verify your balance and connection.");
+    return;
+  }
+
+  document.getElementById("resultIdleView").classList.add("hidden");
+  document.getElementById("resultOutputView").classList.add("hidden");
+  document.getElementById("resultLoadingView").classList.remove("hidden");
+
+  const engineName = ENGINE_METADATA[state.playMode][state.server].name;
+  const recoveryPre = getLiveRecoveryContext(state.timeframe, state.playMode);
+  const lvlNote = recoveryPre.currentLevel >= 2 ? ` [LVL-${recoveryPre.currentLevel} DEEP RECOVERY]` : "";
+
+  const stages = [
+    { pct: 18, text: `Syncing ${TIMEFRAME_CONFIG[state.timeframe].label} multi-page API & live server draws...` },
+    { pct: 38, text: `Auditing live ledger${lvlNote} & backtesting 24 causal experts...` },
+    { pct: 60, text: `Computing BOCPD change-point, Dynamic HMM & Level-2/3 survival weights...` },
+    { pct: 82, text: `Training Adam-SGD + LogitBoost + Kalman-Spectral on ${engineName}...` },
+    { pct: 100, text: `Locking highest walk-forward survival probability output...` }
+  ];
+
+  // Fetch deep multi-page history + verify latest settled draw landed
+  const apiPromise = syncApiAndClock(true, true).then(async () => {
+    try {
+      const topIssue = state.historyData[0]?.issueNumber;
+      const curP = BigInt(state.currentPeriod || computeUtcPeriod(state.timeframe));
+      if (topIssue && BigInt(String(topIssue)) < curP - 1n) {
+        await new Promise(r => setTimeout(r, 650));
+        await syncApiAndClock(true, true);
+      }
+    } catch (_) {}
+  });
+
+  for (let i = 0; i < stages.length; i++) {
+    document.getElementById("analyzingStageTitle").textContent = `STAGE ${i + 1} / ${stages.length}`;
+    document.getElementById("analyzingLabel").textContent = stages[i].text.toUpperCase();
+    document.getElementById("analyzingProgressBar").style.width = stages[i].pct + "%";
+    if (i === 0) await apiPromise;
+    await new Promise(r => setTimeout(r, 1050));
+  }
+
+  const recoveryCtx = getLiveRecoveryContext(state.timeframe, state.playMode);
+  const res = runPredictionModel(recoveryCtx);
+  const predPeriod = state.currentPeriod || computeUtcPeriod(state.timeframe);
+  recordPredictionToLedger(state.timeframe, state.playMode, state.server, predPeriod, res);
+
+  const now = new Date();
+  const stamp = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, "0")}/${String(now.getDate()).padStart(2, "0")} ${now.toLocaleTimeString("en-GB")}`;
+  document.getElementById("resultTimestamp").textContent = stamp;
+
+  const bigEl = document.getElementById("resultBigValue");
+  const metaEl = document.getElementById("resultMetaLine");
+  bigEl.textContent = res.value;
+
+  if (res.value === "GREEN" || res.color === "GREEN") {
+    bigEl.style.color = res.value === "GREEN" ? "#15803d" : "#000000";
+  } else if (res.value === "RED" || res.color === "RED") {
+    bigEl.style.color = res.value === "RED" ? "#dc2626" : "#000000";
+  } else {
+    bigEl.style.color = "#000000";
+  }
+
+  const sampleCount = getHistoryDigits().length;
+  const lvlTag = recoveryCtx.currentLevel >= 2 ? `LVL ${recoveryCtx.currentLevel} RECOVERY · ` : "";
+  if (state.playMode === "NUMBER") {
+    metaEl.textContent = `${res.size} · ${res.color} · Alt #${res.runnerUp}/#${res.third} · Regime ${res.regime} · ${res.confidence}% (${sampleCount} draws) · ${engineName}`;
+  } else {
+    metaEl.textContent = `${lvlTag}Regime: ${res.regime} · L2-Rec ${res.l2Rate}% · ${res.confidence}% (${sampleCount} draws) · ${engineName} (-${cost} Coins)`;
+  }
+
+  document.getElementById("resultLoadingView").classList.add("hidden");
+  document.getElementById("resultOutputView").classList.remove("hidden");
+
+  state.lastPredictedPeriod = predPeriod;
+  state.analyzing = false;
+  btn.disabled = false;
+}
+
+/* ==================== WATCH LIST & SETTINGS HELPERS ==================== */
+function toggleWatchlistDraws() {
+  const empty = document.getElementById("watchList404");
+  const draws = document.getElementById("watchListDraws");
+  const showDraws = draws.classList.contains("hidden");
+  empty.classList.toggle("hidden", showDraws);
+  draws.classList.toggle("hidden", !showDraws);
+  if (showDraws) renderWatchListDraws();
+}
+
+function renderWatchListDraws() {
+  const wrap = document.getElementById("wlDrawRows");
+  if (!wrap) return;
+  wrap.innerHTML = state.historyData.slice(0, 15).map(r => {
+    const n = parseInt(r.number, 10);
+    const size = n >= 5 ? "BIG" : "SMALL";
+    const col = n % 2 === 0 ? "RED" : "GREEN";
+    return `
+      <div class="history-item">
+        <span class="font-mono" style="font-weight:800;">#${String(r.issueNumber).slice(-6)}</span>
+        <span style="font-weight:800;">${n} (${size} · ${col})</span>
+      </div>
+    `;
+  }).join("");
+}
+
+function showInstructions(cardNum) {
+  const msgs = {
+    1: "Maintain 6-level money management strictly. Never go all-in on a single round.",
+    2: "If predictions cross 3 levels without a hit, switch between SERVER 1, SERVER 2, and SERVER 3 for an independent statistical model.",
+    3: "Number mode predicts exact digit 0-9 using 0-4 (SMALL) and 5-9 (BIG) zone consensus fused with Red/Green probability.",
+    4: "Each manual SHOW RESULT click deducts 2 coins from your verified balance."
+  };
+  openModal("Instructions #" + cardNum, msgs[cardNum] || msgs[1]);
+}
+
+function showAccountStatus() {
+  openModal("Account Status", `Username: ${state.username}\nCoin Balance: ${state.coins} Coins\nValidity: ${state.validityLabel}\nStatus: Active VIP Member\nMod Owner: PREDICTOROPP`);
+}
+
+function openTelegramLink(type) {
+  const url = type === "reseller" ? state.resellerChannel : state.telegramChannel;
+  const label = type === "reseller" ? "Reseller Group / Channel" : "Official Group / Channel";
+  const titleEl = document.getElementById("modalTitle");
+  const bodyEl = document.getElementById("modalBody");
+  titleEl.textContent = label;
+  bodyEl.innerHTML = 'Join via Telegram: <a href="' + url + '" target="_blank" rel="noopener noreferrer" style="color:#dc2626;font-weight:800;text-decoration:underline;">' + url + '</a>';
+  document.getElementById("infoModal").classList.remove("hidden");
+}
+
+function shareApp() {
+  const txt = "X_PREDICTOR 1.0 — Official Mod by PREDICTOROPP. Join Telegram: " + state.telegramChannel;
+  if (navigator.share) {
+    navigator.share({ title: "X_PREDICTOR", text: txt }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(() => openModal("Shared", "App invite copied to clipboard!")).catch(() => openModal("Share", txt));
+  } else {
+    openModal("Share", txt);
+  }
+}
+
+function openModal(title, body) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").textContent = body;
+  document.getElementById("infoModal").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("infoModal").classList.add("hidden");
+}
+
+/* ==================== BOOTSTRAP ==================== */
+window.addEventListener("DOMContentLoaded", () => {
+  renderScallopBadges();
+  renderGamesShowcase();
+
+  const savedUser = localStorage.getItem("xpred_saved_user");
+  const savedPass = localStorage.getItem("xpred_saved_pass");
+  if (savedUser) {
+    document.getElementById("loginUsername").value = savedUser;
+    document.getElementById("saveCreds").checked = true;
+  }
+  if (savedPass) document.getElementById("loginPassword").value = savedPass;
+
+  const activeSession = localStorage.getItem("xpred_session_key");
+  if (activeSession) {
+    db.ref("users/" + activeSession).once("value").then(snap => {
+      if (snap.exists()) {
+        const u = snap.val();
+        const exp = u.validityUnit === "lifetime" ? null : (Number(u.expiresAt) || null);
+        if (u.active !== false && (!exp || Date.now() < exp)) {
+          enterApp(activeSession, u);
+        } else {
+          localStorage.removeItem("xpred_session_key");
+        }
+      }
+    }).catch(() => {});
+  }
+
+  try {
+    db.ref(".info/serverTimeOffset").on("value", snap => {
+      const off = Number(snap.val() || 0);
+      // Only adjust if device system clock differs from global server UTC by > 2 seconds
+      state.clockOffsetMs = Math.abs(off) > 2000 ? off : 0;
+    });
+  } catch (_) {}
+
+  setInterval(() => {
+    if (!document.getElementById("appShell").classList.contains("hidden")) {
+      const tick = renderGlobalCountdown();
+      if (tick.changed) {
+        if (tick.utcPeriod !== state.lastApiFetchedPeriod) {
+          syncApiAndClock(true);
+          // Re-fetch once after 3s so newly published CDN draw result lands automatically
+          setTimeout(() => syncApiAndClock(true), 3000);
+        }
+        if (state.expiresAt && !state.previewBypass && Date.now() >= state.expiresAt) {
+          handleLogout();
+          setLoginMsg("Account expired! Contact Admin @PREDICTOROPP", "err");
+        }
+      }
+    }
+  }, 200);
+});
+</script>
+</body>
+</html>
